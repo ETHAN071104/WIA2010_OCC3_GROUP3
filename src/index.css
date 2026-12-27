@@ -172,6 +172,20 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.bauhaus-canvas {
+  background: linear-gradient(135deg, #f8f5ee 0%, #f4efe4 52%, #ece4d4 100%);
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-flow-dash {
+  animation: flowDash 1.6s linear infinite;
+}
+
 /* Quiet, refined chrome buttons (soft pill aesthetic, zero harsh comic shadows) */
 .icon-btn {
   display: inline-flex;

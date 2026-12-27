@@ -45,11 +45,10 @@ function SlideFrame({ active, dir, isPrint, children }: SlideFrameProps) {
         el.style.opacity = '1';
         el.style.transform = 'none';
       } else {
-        el.style.transform = 'none';
         const controls = animate(
           el,
-          { opacity: [0.35, 1] },
-          { duration: 0.18, ease: EASE_OUT }
+          { opacity: [0, 1], scale: [0.985, 1] },
+          { duration: 0.28, ease: EASE_OUT }
         );
         prevActiveRef.current = active;
         return () => controls.stop();
@@ -61,13 +60,14 @@ function SlideFrame({ active, dir, isPrint, children }: SlideFrameProps) {
       } else {
         const controls = animate(
           el,
-          { opacity: 0 },
+          { opacity: 0, scale: 1.01 },
           {
-            duration: 0.14,
+            duration: 0.2,
             ease: 'easeOut',
             onComplete: () => {
               if (ref.current) {
                 ref.current.style.visibility = 'hidden';
+                ref.current.style.transform = 'none';
               }
             },
           }

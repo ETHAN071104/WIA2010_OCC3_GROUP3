@@ -36,10 +36,7 @@ interface RevealProps {
   className?: string;
 }
 
-/**
- * Eye-comfort instant visibility: eliminates low-opacity fades and distracting
- * staggered motion so sensitive eyes can read every heading and takeaway immediately.
- */
+/** Eye-comfort instant crisp display — zero low-opacity stutter */
 export function Reveal({ children, className = '' }: RevealProps) {
   return (
     <div data-reveal="" className={className}>
@@ -50,15 +47,10 @@ export function Reveal({ children, className = '' }: RevealProps) {
 
 interface CountUpProps {
   value: string;
-  duration?: number;
-  delay?: number;
   className?: string;
 }
 
-/**
- * Eye-comfort steady numeral display: eliminates rolling number flicker so
- * figures are immediately readable at full contrast from the back row.
- */
+/** Steady, non-flickering numeral display for sensitive eyesight */
 export function CountUp({ value, className = '' }: CountUpProps) {
   return (
     <span className={`tabular ${className}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
@@ -67,56 +59,30 @@ export function CountUp({ value, className = '' }: CountUpProps) {
   );
 }
 
-/** Pure, refined Bauhaus Triad mark (Red Circle + Ochre Triangle + Cobalt Square) */
-export function BauhausTriad({
-  size = 10,
-  onBlue = false,
-}: {
-  size?: number;
-  onBlue?: boolean;
-}) {
+/** Refined Bauhaus Triad emblem (Red Circle + Yellow Triangle + Cobalt Square) */
+export function BauhausTriad({ size = 10 }: { size?: number }) {
   return (
     <span className="inline-flex items-center gap-1.5 select-none shrink-0" aria-hidden="true">
       <span
         className="block rounded-full bg-bauhaus-red"
         style={{ width: size, height: size }}
       />
-      <svg
-        width={size + 2}
-        height={size}
-        viewBox="0 0 16 14"
-        fill="none"
-        className="block"
-      >
+      <svg width={size + 2} height={size} viewBox="0 0 16 14" fill="none" className="block">
         <polygon points="8,0 16,14 0,14" fill="rgb(var(--bauhaus-yellow))" />
       </svg>
       <span
-        className={`block rounded-[1px] ${
-          onBlue ? 'bg-bauhaus-cream' : 'bg-bauhaus-blue'
-        }`}
+        className="block rounded-[1px] bg-bauhaus-blue"
         style={{ width: size, height: size }}
       />
     </span>
   );
 }
 
-export function Wordmark({
-  dark = false,
-  onBlue = false,
-  className = '',
-}: {
-  dark?: boolean;
-  onBlue?: boolean;
-  className?: string;
-}) {
+export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <BauhausTriad size={10} onBlue={onBlue} />
-      <span
-        className={`mono text-[12.5px] font-bold uppercase tracking-[0.14em] leading-none ${
-          dark ? 'text-bauhaus-cream/90' : 'text-bauhaus-black/85'
-        }`}
-      >
+      <BauhausTriad size={10} />
+      <span className="mono text-[12.5px] font-bold uppercase tracking-[0.14em] leading-none text-bauhaus-black/85">
         {DECK_CONFIG.company}
       </span>
     </div>
@@ -126,87 +92,56 @@ export function Wordmark({
 interface SlideShellProps {
   num?: string;
   eyebrow?: string;
-  /** Unified top-left slide title anchored at the exact same vertical position on every slide */
+  /** Unified top-level title anchored consistently on every slide */
   title?: React.ReactNode;
-  /** Optional concise right-aligned tag next to the unified title (e.g., severity badge) */
+  titleAlign?: 'left' | 'right';
   titleRight?: React.ReactNode;
-  variant?: 'cream' | 'dark' | 'blue';
   topSlot?: React.ReactNode;
-  bottomSlot?: React.ReactNode;
-  footnote?: string;
   background?: React.ReactNode;
   children: React.ReactNode;
 }
 
+/**
+ * 100% consistent warm archival Bauhaus gradient canvas across ALL slides —
+ * zero sudden dark/light background shocks and zero bottom-left source bloatware.
+ */
 export function SlideShell({
   num,
   eyebrow,
   title,
+  titleAlign = 'left',
   titleRight,
-  variant = 'cream',
   topSlot,
-  bottomSlot,
-  footnote,
   background,
   children,
 }: SlideShellProps) {
-  const isDark = variant === 'dark' || variant === 'blue';
-  const bgClass =
-    variant === 'dark'
-      ? 'bg-bauhaus-black text-bauhaus-cream'
-      : variant === 'blue'
-        ? 'bg-bauhaus-blue text-bauhaus-cream'
-        : 'bg-bauhaus-cream text-bauhaus-black';
-
   return (
-    <div className={`relative h-full w-full overflow-hidden ${bgClass}`}>
+    <div className="relative h-full w-full overflow-hidden bauhaus-canvas text-bauhaus-black">
       {background}
-      <div className="slide-scroll relative z-10 px-8 pb-[54px] pt-5 @3xl:px-[64px] @3xl:pb-[52px] @3xl:pt-7">
+      <div className="slide-scroll relative z-10 px-8 pb-[52px] pt-5 @3xl:px-[64px] @3xl:pb-[50px] @3xl:pt-7">
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col">
-          {/* Consistent Top Eyebrow Bar */}
-          <div
-            className={`flex items-center justify-between gap-4 border-b pb-2.5 ${
-              isDark ? 'border-bauhaus-cream/15' : 'border-bauhaus-black/15'
-            }`}
-          >
+          {/* Clean Top Eyebrow Bar */}
+          <div className="flex items-center justify-between gap-4 border-b border-bauhaus-black/15 pb-2.5">
             {topSlot ?? (
               <>
-                <p
-                  className={`eyebrow m-0 flex items-center gap-2.5 ${
-                    isDark ? '!text-bauhaus-cream/90' : '!text-bauhaus-black/80'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-2.5 w-2.5 rounded-full ${
-                      variant === 'blue' ? 'bg-bauhaus-yellow' : 'bg-bauhaus-red'
-                    }`}
-                  />
-                  <span
-                    className={
-                      isDark
-                        ? 'text-bauhaus-cream font-extrabold'
-                        : 'text-bauhaus-black font-extrabold'
-                    }
-                  >
-                    {num}
-                  </span>
+                <p className="eyebrow m-0 flex items-center gap-2.5 !text-bauhaus-black/80">
+                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-bauhaus-red" />
+                  <span className="text-bauhaus-black font-extrabold">{num}</span>
                   <span>{eyebrow}</span>
                 </p>
-                <Wordmark dark={isDark} onBlue={variant === 'blue'} />
+                <Wordmark />
               </>
             )}
           </div>
 
-          {/* Unified Top-Left Title Anchor — Identical Position Across Every Content Slide */}
+          {/* Unified Top Title Anchor (consistent Y position on every content slide) */}
           {title && (
-            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-4">
-              <h2
-                className={`swiss-title m-0 ${
-                  isDark ? 'text-bauhaus-cream' : 'text-bauhaus-black'
-                }`}
-              >
-                {title}
-              </h2>
+            <div
+              className={`mt-4 flex flex-wrap items-baseline gap-4 ${
+                titleAlign === 'right' ? 'justify-end text-right' : 'justify-between'
+              }`}
+            >
+              <h2 className="swiss-title m-0 text-bauhaus-black">{title}</h2>
               {titleRight && <div className="shrink-0">{titleRight}</div>}
             </div>
           )}
@@ -216,19 +151,7 @@ export function SlideShell({
             <div className="slide-grid">{children}</div>
           </div>
 
-          {/* Small Source-Only Footnote */}
-          {bottomSlot ??
-            (footnote ? (
-              <p
-                className={`footnote m-0 ${
-                  isDark ? '!text-bauhaus-cream/65' : '!text-bauhaus-black/60'
-                }`}
-              >
-                {footnote}
-              </p>
-            ) : (
-              <div className="h-[6px]" aria-hidden="true" />
-            ))}
+          <div className="h-[6px]" aria-hidden="true" />
         </div>
       </div>
     </div>
