@@ -1362,7 +1362,47 @@ function Slide21SusDiagnosis() {
 }
 
 /* ============================================================================
-   SLIDES 22–36 — 3-SLIDE CINEMATIC ZOOM TRILOGY FOR ALL 5 BEFORE & AFTER REDESIGNS
+   SLIDE 22 — PURE MINIMALIST CHAPTER DIVIDER: "Before vs After"
+   ============================================================================ */
+function Slide22BeforeAfterIntro() {
+  return (
+    <SlideShell
+      num="22"
+      eyebrow="HIJAIYAH V2 REDESIGN"
+      background={
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full bg-bauhaus-blue/15"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 -bottom-24 h-[300px] w-[300px] rounded-full bg-bauhaus-yellow/75"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[14%] bottom-[16%] h-[88px] w-[88px] rounded-full bg-bauhaus-red/90"
+          />
+        </>
+      }
+    >
+      <div className="col-span-12 flex flex-col items-center justify-center text-center py-6">
+        <BauhausTriad size={14} />
+        <h2
+          className="swiss-hero m-0 mt-7 text-bauhaus-black"
+          style={{ fontSize: 'clamp(72px, 8.8cqw, 132px)' }}
+        >
+          <span className="text-bauhaus-red">Before</span>{' '}
+          <span className="font-normal text-bauhaus-slate">vs</span>{' '}
+          <span className="text-bauhaus-blue">After</span>
+        </h2>
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
+   SLIDES 23–37 — 3-SLIDE CINEMATIC ZOOM TRILOGY FOR ALL 5 BEFORE & AFTER REDESIGNS
    Beat 1 ('compare'): Side-by-side Before -> After (NO bloatware badge!)
    Beat 2 ('zoom-before'): Really BIG zoom on OLD UI — right bullets UNCHANGED & LOCKED!
    Beat 3 ('zoom-after'):  Really BIG zoom on NEW UI — right bullets UNCHANGED & LOCKED!
@@ -1501,7 +1541,7 @@ function BeforeAfterTrilogySlide({
 
 const REDESIGN_TRILOGY_COMPONENTS: React.ComponentType[] = BEFORE_AFTER_CASES.flatMap(
   (item, idx) => {
-    const base = 22 + idx * 3;
+    const base = 23 + idx * 3;
     const CompareSlide = () => (
       <BeforeAfterTrilogySlide item={item} slideNum={String(base).padStart(2, '0')} mode="compare" />
     );
@@ -1524,53 +1564,54 @@ const REDESIGN_TRILOGY_COMPONENTS: React.ComponentType[] = BEFORE_AFTER_CASES.fl
 );
 
 /* ============================================================================
-   SLIDE 37 — PROJECT MONTAGE VIDEO (CONSISTENT WARM LIGHT PAPER CANVAS!)
+   SLIDE 38 — PROJECT MONTAGE VIDEO (EMBEDDED FULL HD 1080P VIDEO ON WARM CANVAS!)
    ============================================================================ */
-function Slide37MontageVideo() {
+function Slide38MontageVideo() {
   const { isStatic } = useSlideAnimation();
 
   return (
     <SlideShell
-      num="37"
+      num="38"
       eyebrow="PROJECT MONTAGE · VIDEO"
       title={
         <>
           HijaiyahHand &amp; Tahja <span className="text-bauhaus-blue">in action.</span>
         </>
       }
+      titleRight={
+        <span className="rounded-full bg-bauhaus-black px-5 py-1.5 mono text-[14px] font-extrabold text-bauhaus-yellow">
+          2:16 · Full HD
+        </span>
+      }
     >
       <div className="col-span-12 flex justify-center">
-        <MediaDropZone
-          slotId="montage-video"
-          accept="video/*,image/*"
-          uploadLabel="DROP VIDEO"
-          isStatic={isStatic}
-          className="h-[430px] aspect-video max-w-full rounded-[24px] border-2 border-dashed border-bauhaus-blue/60 bg-white/85 shadow-[0_20px_50px_rgba(20,21,25,0.12)]"
-          mediaClassName="h-full w-full object-contain bg-black"
-          placeholder={
-            <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-bauhaus-blue text-bauhaus-cream">
-                <Film className="h-9 w-9 stroke-[2.3]" />
-              </div>
-              <div className="text-[30px] font-extrabold text-bauhaus-black">
-                Montage Video Slot
-              </div>
-              <p className="m-0 text-[21px] font-semibold text-bauhaus-slate">
-                Drop your <strong className="text-bauhaus-blue">.mp4 / .mov</strong> montage here
-                to play.
-              </p>
-            </div>
-          }
-        />
+        <div className="h-[435px] aspect-video max-w-full overflow-hidden rounded-[24px] bg-black shadow-[0_22px_55px_rgba(20,21,25,0.22)] ring-2 ring-bauhaus-black/15">
+          {isStatic ? (
+            <img
+              src="./media/montage-poster.jpg"
+              alt="HijaiyahHand & Tahja Project Montage Video"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <video
+              src="./media/montage.mp4"
+              poster="./media/montage-poster.jpg"
+              controls
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-contain bg-black"
+            />
+          )}
+        </div>
       </div>
     </SlideShell>
   );
 }
 
 /* ============================================================================
-   SLIDE 38 — ROUND TWO VALIDATION & TAKEAWAY (LIGHT PAPER, NO STORE BADGES!)
+   SLIDE 39 — ROUND TWO VALIDATION & TAKEAWAY (LIGHT PAPER, NO STORE BADGES!)
    ============================================================================ */
-function Slide38Validation() {
+function Slide39Validation() {
   const metrics = [
     { num: '01', title: 'Error-Free Rate', desc: 'Separate from raw finish rate', color: 'bg-bauhaus-red' },
     { num: '02', title: 'RTL Order Accuracy', desc: 'Zero reversed Arabic words', color: 'bg-bauhaus-blue' },
@@ -1580,7 +1621,7 @@ function Slide38Validation() {
 
   return (
     <SlideShell
-      num="38"
+      num="39"
       eyebrow="ROUND TWO VALIDATION"
       title={
         <>
@@ -1621,12 +1662,12 @@ function Slide38Validation() {
 }
 
 /* ============================================================================
-   SLIDE 39 — DEDICATED Q & A SLIDE (LIGHT WARM CANVAS)
+   SLIDE 40 — DEDICATED Q & A SLIDE (LIGHT WARM CANVAS)
    ============================================================================ */
-function Slide39QnA() {
+function Slide40QnA() {
   return (
     <SlideShell
-      num="39"
+      num="40"
       eyebrow="DISCUSSION"
       background={
         <>
@@ -1660,13 +1701,13 @@ function Slide39QnA() {
 }
 
 /* ============================================================================
-   SLIDE 40 — DEDICATED THANK YOU SLIDE WITH PRISMA / KLSD GROUP VISIT PHOTO!
+   SLIDE 41 — DEDICATED THANK YOU SLIDE WITH PRISMA / KLSD GROUP VISIT PHOTO!
    ============================================================================ */
-function Slide40ThankYou() {
+function Slide41ThankYou() {
   const { isStatic } = useSlideAnimation();
 
   return (
-    <SlideShell num="40" eyebrow="CLOSING">
+    <SlideShell num="41" eyebrow="CLOSING">
       <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center gap-5">
         <BauhausTriad size={15} />
         <h2
@@ -1730,9 +1771,10 @@ export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide19FailureDiagrams,
   Slide20SusQuestions,
   Slide21SusDiagnosis,
+  Slide22BeforeAfterIntro,
   ...REDESIGN_TRILOGY_COMPONENTS,
-  Slide37MontageVideo,
-  Slide38Validation,
-  Slide39QnA,
-  Slide40ThankYou,
+  Slide38MontageVideo,
+  Slide39Validation,
+  Slide40QnA,
+  Slide41ThankYou,
 ];

@@ -181,7 +181,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
 ];
 
 const redesignSlides: SlideMeta[] = BEFORE_AFTER_CASES.flatMap((c, i) => {
-  const baseId = 22 + i * 3;
+  const baseId = 23 + i * 3;
   return [
     {
       id: baseId,
@@ -450,24 +450,35 @@ export const SLIDES: SlideMeta[] = [
     targetSeconds: 24,
     notes: [
       'Mean SUS was 54.0 (n = 5): setup and onboarding need improvement. Two KLSD insights directly drive our v2 redesigns: hand-only privacy with side-body framing, and bold animated motion guides.',
-      'TRANSITION → Now let’s inspect all five real Before-and-After redesigns—starting with comparison, then zoomed Before and zoomed After.',
+      'TRANSITION → Now let’s move from findings into our Before vs. After redesigns.',
+    ],
+  },
+  {
+    id: 22,
+    num: '22',
+    eyebrow: 'HIJAIYAH V2 REDESIGN',
+    label: 'Before vs After',
+    targetSeconds: 6,
+    notes: [
+      'Clean pause slide introducing the Before vs After UI redesigns.',
+      'TRANSITION → Press ↓ to start with Redesign 01: Live Camera Calibration.',
     ],
   },
   ...redesignSlides,
   {
-    id: 37,
-    num: '37',
+    id: 38,
+    num: '38',
     eyebrow: 'PROJECT MONTAGE',
-    label: 'Montage Video',
+    label: 'Montage Video (2:16)',
     targetSeconds: 45,
     notes: [
-      'Play the project highlight montage directly in the 16:9 cinema frame.',
+      'Play the embedded project montage video (2:16, Full HD) directly on stage—you can play the full clip or key highlights depending on time.',
       'TRANSITION → Finally, our Round Two validation plan.',
     ],
   },
   {
-    id: 38,
-    num: '38',
+    id: 39,
+    num: '39',
     eyebrow: 'VALIDATION',
     label: 'Round Two & Takeaway',
     targetSeconds: 25,
@@ -478,8 +489,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 39,
-    num: '39',
+    id: 40,
+    num: '40',
     eyebrow: 'DISCUSSION',
     label: 'Q & A',
     targetSeconds: 10,
@@ -489,8 +500,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 40,
-    num: '40',
+    id: 41,
+    num: '41',
     eyebrow: 'CLOSING',
     label: 'Thank You',
     targetSeconds: 10,
