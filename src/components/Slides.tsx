@@ -864,7 +864,7 @@ function Slide11FieldInPerson() {
   return (
     <SlideShell
       num="11"
-      eyebrow="FIELD EVALUATION · 1 OF 2 · IN-PERSON (KLSD)"
+      eyebrow="FIELD EVALUATION · 1 OF 3 · IN-PERSON (KLSD)"
       title={
         <>
           Tested with <span className="text-bauhaus-blue">real Deaf signers.</span>
@@ -931,7 +931,7 @@ function Slide12FieldRemote() {
   return (
     <SlideShell
       num="12"
-      eyebrow="FIELD EVALUATION · 2 OF 2 · REMOTE SESSION"
+      eyebrow="FIELD EVALUATION · 2 OF 3 · REMOTE SESSION"
       title={
         <>
           Remote testing in <span className="text-bauhaus-red">BM &amp; BIM.</span>
@@ -965,9 +965,114 @@ function Slide12FieldRemote() {
 }
 
 /* ============================================================================
-   SLIDE 13 — KEY FINDING 01: 75% COMPLETED → 25% ERROR-FREE
+   SLIDE 13 — FIELD EVALUATION 3 / 3: REAL USER TESTING CLIPS FROM TAHJA
    ============================================================================ */
-function Slide13KeyFindingCompletion() {
+function Slide13LiveTestingClips() {
+  const { isStatic } = useSlideAnimation();
+
+  const clips = [
+    {
+      label: 'Clip 01 · 13.3s',
+      src: './media/testing-clip-1.mp4',
+      poster: './media/testing-clip-1-poster.jpg',
+      alt: 'KLSD participant signing continuously in Tahja (Clip 01)',
+    },
+    {
+      label: 'Clip 02 · 15.0s',
+      src: './media/testing-clip-2.mp4',
+      poster: './media/testing-clip-2-poster.jpg',
+      alt: 'KLSD participant signing continuously in Tahja (Clip 02)',
+    },
+  ];
+
+  const cues = [
+    {
+      dot: 'bg-bauhaus-red',
+      title: 'Full face in frame',
+      desc: 'Directly explains why Deaf signers requested Hand-Only privacy.',
+    },
+    {
+      dot: 'bg-bauhaus-yellow',
+      title: 'Continuous hand flow',
+      desc: 'Real signing moves smoothly between Arabic letters without pauses.',
+    },
+    {
+      dot: 'bg-bauhaus-blue',
+      title: '13.3s & 15.0s takes',
+      desc: 'Watch stop timing & 15s limit leading into our video audit.',
+    },
+  ];
+
+  return (
+    <SlideShell
+      num="13"
+      eyebrow="FIELD EVALUATION · 3 OF 3 · REAL FOOTAGE"
+      title={
+        <>
+          Real user recordings <span className="text-bauhaus-yellow">from Tahja.</span>
+        </>
+      }
+      variant="dark"
+      footnote="Authentic KLSD usability testing clips recorded directly inside Tahja (Dec 2026) [7, 9]."
+    >
+      {/* Left 7 cols: Both 9:16 portrait clips cleanly side-by-side */}
+      <div className="col-span-12 @3xl:col-span-7 flex items-center justify-center gap-6">
+        {clips.map((clip) => (
+          <div key={clip.label} className="flex flex-col items-center gap-2.5">
+            <span className="rounded-full bg-white/15 px-4 py-1 mono text-[13px] font-extrabold uppercase tracking-[0.1em] text-bauhaus-yellow">
+              {clip.label}
+            </span>
+            <div className="h-[390px] aspect-[9/16] overflow-hidden rounded-[22px] bg-black shadow-[0_22px_55px_rgba(0,0,0,0.45)] ring-2 ring-bauhaus-cream/20">
+              {isStatic ? (
+                <img
+                  src={clip.poster}
+                  alt={clip.alt}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <video
+                  src={clip.src}
+                  poster={clip.poster}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover bg-black"
+                />
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Right 5 cols: 3 Crisp Observations Connecting Footage to Findings */}
+      <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center">
+        <div className="mono text-[13.5px] font-extrabold uppercase tracking-[0.14em] text-bauhaus-yellow mb-4">
+          What to Watch For
+        </div>
+        <div className="divide-y divide-bauhaus-cream/15">
+          {cues.map((c) => (
+            <div key={c.title} className="py-4 first:pt-0 last:pb-0">
+              <div className="flex items-start gap-3.5">
+                <span className={`mt-2 h-3.5 w-3.5 shrink-0 rounded-full ${c.dot}`} />
+                <div>
+                  <h3 className="m-0 text-[23px] font-extrabold text-bauhaus-cream">{c.title}</h3>
+                  <p className="m-0 mt-1 text-[19px] font-semibold leading-[1.35] text-bauhaus-cream/90">
+                    {c.desc}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
+   SLIDE 14 — KEY FINDING 01: 75% COMPLETED → 25% ERROR-FREE
+   ============================================================================ */
+function Slide14KeyFindingCompletion() {
   const failures = [
     {
       dot: 'bg-bauhaus-red',
@@ -988,7 +1093,7 @@ function Slide13KeyFindingCompletion() {
 
   return (
     <SlideShell
-      num="13"
+      num="14"
       eyebrow="KEY FINDING 01 · TASK VIDEO AUDIT (N = 8)"
       title={
         <>
@@ -1044,12 +1149,12 @@ function Slide13KeyFindingCompletion() {
 }
 
 /* ============================================================================
-   SLIDE 14 — KEY FINDING 02 (EVIDENCE FIRST): SUS ITEM SCORES Q1–Q10
+   SLIDE 15 — KEY FINDING 02 (EVIDENCE FIRST): SUS ITEM SCORES Q1–Q10
    ============================================================================ */
-function Slide14SusQuestions() {
+function Slide15SusQuestions() {
   return (
     <SlideShell
-      num="14"
+      num="15"
       eyebrow="KEY FINDING 02 · SUS RESPONSES (Q1–Q10)"
       title={
         <>
@@ -1111,9 +1216,9 @@ function Slide14SusQuestions() {
 }
 
 /* ============================================================================
-   SLIDE 15 — KEY FINDING 02 (DIAGNOSIS): SUS 54.0 + TOP 2 COMMUNITY INSIGHTS
+   SLIDE 16 — KEY FINDING 02 (DIAGNOSIS): SUS 54.0 + TOP 2 COMMUNITY INSIGHTS
    ============================================================================ */
-function Slide15SusDiagnosis() {
+function Slide16SusDiagnosis() {
   const insights = [
     {
       dot: 'bg-bauhaus-red',
@@ -1129,7 +1234,7 @@ function Slide15SusDiagnosis() {
 
   return (
     <SlideShell
-      num="15"
+      num="16"
       eyebrow="KEY FINDING 02 · SUS VERDICT & DEAF VOICES"
       title={
         <>
@@ -1291,31 +1396,31 @@ function BeforeAfterSlide({ item }: { item: BeforeAfterCase }) {
   );
 }
 
-function Slide16Redesign01() {
+function Slide17Redesign01() {
   return <BeforeAfterSlide item={BEFORE_AFTER_CASES[0]} />;
 }
-function Slide17Redesign02() {
+function Slide18Redesign02() {
   return <BeforeAfterSlide item={BEFORE_AFTER_CASES[1]} />;
 }
-function Slide18Redesign03() {
+function Slide19Redesign03() {
   return <BeforeAfterSlide item={BEFORE_AFTER_CASES[2]} />;
 }
-function Slide19Redesign04() {
+function Slide20Redesign04() {
   return <BeforeAfterSlide item={BEFORE_AFTER_CASES[3]} />;
 }
-function Slide20Redesign05() {
+function Slide21Redesign05() {
   return <BeforeAfterSlide item={BEFORE_AFTER_CASES[4]} />;
 }
 
 /* ============================================================================
-   SLIDE 21 — PROJECT MONTAGE VIDEO (RESERVED 16:9 CINEMA STAGE)
+   SLIDE 22 — PROJECT MONTAGE VIDEO (RESERVED 16:9 CINEMA STAGE)
    ============================================================================ */
-function Slide21MontageVideo() {
+function Slide22MontageVideo() {
   const { isStatic } = useSlideAnimation();
 
   return (
     <SlideShell
-      num="21"
+      num="22"
       eyebrow="PROJECT MONTAGE · VIDEO SHOWCASE"
       title={
         <>
@@ -1379,9 +1484,9 @@ function Slide21MontageVideo() {
 }
 
 /* ============================================================================
-   SLIDE 22 — VALIDATION PROTOCOL & CLOSING TAKEAWAY
+   SLIDE 23 — VALIDATION PROTOCOL & CLOSING TAKEAWAY
    ============================================================================ */
-function Slide22Closing() {
+function Slide23Closing() {
   const metrics = [
     { num: '01', title: 'Error-Free Rate', desc: 'Separate from raw finish rate' },
     { num: '02', title: 'RTL Order Accuracy', desc: 'Zero reversed Arabic words' },
@@ -1391,7 +1496,7 @@ function Slide22Closing() {
 
   return (
     <SlideShell
-      num="22"
+      num="23"
       eyebrow="ROUND TWO VALIDATION & CLOSING"
       title="Four honest metrics for Round Two."
       variant="blue"
@@ -1471,14 +1576,15 @@ export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide10DesignSystem,
   Slide11FieldInPerson,
   Slide12FieldRemote,
-  Slide13KeyFindingCompletion,
-  Slide14SusQuestions,
-  Slide15SusDiagnosis,
-  Slide16Redesign01,
-  Slide17Redesign02,
-  Slide18Redesign03,
-  Slide19Redesign04,
-  Slide20Redesign05,
-  Slide21MontageVideo,
-  Slide22Closing,
+  Slide13LiveTestingClips,
+  Slide14KeyFindingCompletion,
+  Slide15SusQuestions,
+  Slide16SusDiagnosis,
+  Slide17Redesign01,
+  Slide18Redesign02,
+  Slide19Redesign03,
+  Slide20Redesign04,
+  Slide21Redesign05,
+  Slide22MontageVideo,
+  Slide23Closing,
 ];
