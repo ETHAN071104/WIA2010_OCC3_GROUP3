@@ -53,7 +53,7 @@ export const DECK_CONFIG = {
 export const PERSONAS: PersonaSlideData[] = [
   {
     id: 'aiman',
-    slideNum: '08',
+    slideNum: '10',
     index: '01 / 03',
     name: 'Aiman Hakim',
     age: 28,
@@ -66,7 +66,7 @@ export const PERSONAS: PersonaSlideData[] = [
   },
   {
     id: 'aishah',
-    slideNum: '09',
+    slideNum: '11',
     index: '02 / 03',
     name: 'Aishah Rahman',
     age: 34,
@@ -79,7 +79,7 @@ export const PERSONAS: PersonaSlideData[] = [
   },
   {
     id: 'faizal',
-    slideNum: '10',
+    slideNum: '12',
     index: '03 / 03',
     name: 'Encik Faizal',
     age: 42,
@@ -181,7 +181,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
 ];
 
 const redesignSlides: SlideMeta[] = BEFORE_AFTER_CASES.flatMap((c, i) => {
-  const baseId = 23 + i * 3;
+  const baseId = 28 + i * 3;
   return [
     {
       id: baseId,
@@ -280,6 +280,17 @@ export const SLIDES: SlideMeta[] = [
   {
     id: 6,
     num: '06',
+    eyebrow: 'SECTION 01',
+    label: 'User Research',
+    targetSeconds: 4,
+    notes: [
+      'Clean pause slide introducing User Research.',
+      'TRANSITION → Press ↓ to walk through survey data and design decisions.',
+    ],
+  },
+  {
+    id: 7,
+    num: '07',
     eyebrow: 'RESEARCH → DESIGN (1 / 2)',
     label: 'Who We Design For',
     targetSeconds: 22,
@@ -289,8 +300,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 7,
-    num: '07',
+    id: 8,
+    num: '08',
     eyebrow: 'RESEARCH → DESIGN (2 / 2)',
     label: 'How They Sign',
     targetSeconds: 22,
@@ -300,8 +311,19 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 8,
-    num: '08',
+    id: 9,
+    num: '09',
+    eyebrow: 'SECTION 02',
+    label: 'User Persona',
+    targetSeconds: 4,
+    notes: [
+      'Clean pause slide introducing User Personas.',
+      'TRANSITION → Press ↓ to meet Aiman, Aishah, and Encik Faizal.',
+    ],
+  },
+  {
+    id: 10,
+    num: '10',
     eyebrow: 'PERSONA 01 / 03',
     label: 'Aiman Hakim (28)',
     targetSeconds: 12,
@@ -311,8 +333,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 9,
-    num: '09',
+    id: 11,
+    num: '11',
     eyebrow: 'PERSONA 02 / 03',
     label: 'Aishah Rahman (34)',
     targetSeconds: 12,
@@ -322,8 +344,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 10,
-    num: '10',
+    id: 12,
+    num: '12',
     eyebrow: 'PERSONA 03 / 03',
     label: 'Encik Faizal (42)',
     targetSeconds: 12,
@@ -333,19 +355,30 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 11,
-    num: '11',
+    id: 13,
+    num: '13',
     eyebrow: 'SELF-CRITIQUE',
     label: 'Age Representation Gap',
     targetSeconds: 15,
     notes: [
       '72.9% of our survey respondents were aged 45+, yet all three personas are aged 28–42. Round Two explicitly recruits older beginners.',
-      'TRANSITION → Now let’s look at how we split the app into two clean modes.',
+      'TRANSITION → Now let’s move into our App Architecture.',
     ],
   },
   {
-    id: 12,
-    num: '12',
+    id: 14,
+    num: '14',
+    eyebrow: 'SECTION 03',
+    label: 'App Architecture',
+    targetSeconds: 4,
+    notes: [
+      'Clean pause slide introducing App Architecture.',
+      'TRANSITION → Press ↓ to show the two distinct app modes and accessibility craft.',
+    ],
+  },
+  {
+    id: 15,
+    num: '15',
     eyebrow: 'MODE 1 OF 2',
     label: 'Research Recording Mode',
     targetSeconds: 20,
@@ -355,8 +388,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 13,
-    num: '13',
+    id: 16,
+    num: '16',
     eyebrow: 'MODE 2 OF 2',
     label: 'Self-Paced Practice Mode',
     targetSeconds: 20,
@@ -366,19 +399,30 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 14,
-    num: '14',
+    id: 17,
+    num: '17',
     eyebrow: 'VISUAL & ACCESSIBILITY',
     label: 'Contrast, Status & RTL',
     targetSeconds: 24,
     notes: [
       'Primary buttons deliver a verified 6.1-to-1 WCAG AA contrast ratio; every state pairs color, icon, and explicit label; and large right-to-left Arabic glyphs pair with optional Rumi labels.',
-      'TRANSITION → Next, let’s share our real-world field testing with Malaysia’s Deaf community.',
+      'TRANSITION → Next, let’s move into real-world Field Evaluation.',
     ],
   },
   {
-    id: 15,
-    num: '15',
+    id: 18,
+    num: '18',
+    eyebrow: 'SECTION 04',
+    label: 'Field Evaluation',
+    targetSeconds: 4,
+    notes: [
+      'Clean pause slide introducing Field Evaluation with Malaysia’s Deaf community.',
+      'TRANSITION → Press ↓ to share KLSD visits, remote sessions, and live clips.',
+    ],
+  },
+  {
+    id: 19,
+    num: '19',
     eyebrow: 'FIELD EVALUATION · 1 / 3',
     label: 'KLSD In-Person Visits',
     targetSeconds: 20,
@@ -388,8 +432,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 16,
-    num: '16',
+    id: 20,
+    num: '20',
     eyebrow: 'FIELD EVALUATION · 2 / 3',
     label: 'Remote BM & BIM Session',
     targetSeconds: 15,
@@ -399,19 +443,30 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 17,
-    num: '17',
+    id: 21,
+    num: '21',
     eyebrow: 'FIELD EVALUATION · 3 / 3',
     label: 'Live User Testing Clips',
     targetSeconds: 30,
     notes: [
       'Play either short clip (13.3s / 15.0s). Notice full-face front-camera framing, smooth continuous hand flow, and the 15-second take duration.',
-      'TRANSITION → Now look visually at what our 8-signer audit uncovered.',
+      'TRANSITION → Now let’s look at our Key Findings.',
     ],
   },
   {
-    id: 18,
-    num: '18',
+    id: 22,
+    num: '22',
+    eyebrow: 'SECTION 05',
+    label: 'Key Findings',
+    targetSeconds: 4,
+    notes: [
+      'Clean pause slide introducing what we discovered from the video audit and SUS scores.',
+      'TRANSITION → Press ↓ for Key Finding 01: completion rate vs. error-free rate.',
+    ],
+  },
+  {
+    id: 23,
+    num: '23',
     eyebrow: 'KEY FINDING 01 · CHART',
     label: '6/8 Finished → Only 2/8 Error-Free',
     targetSeconds: 22,
@@ -421,8 +476,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 19,
-    num: '19',
+    id: 24,
+    num: '24',
     eyebrow: 'KEY FINDING 01 · BREAKDOWN',
     label: '3 Failure Patterns',
     targetSeconds: 24,
@@ -432,8 +487,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 20,
-    num: '20',
+    id: 25,
+    num: '25',
     eyebrow: 'KEY FINDING 02 · SCORES',
     label: 'SUS Item Scores (Q1–Q10)',
     targetSeconds: 22,
@@ -443,22 +498,22 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 21,
-    num: '21',
+    id: 26,
+    num: '26',
     eyebrow: 'KEY FINDING 02 · VERDICT',
     label: 'SUS 54.0 & Deaf Voices',
     targetSeconds: 24,
     notes: [
       'Mean SUS was 54.0 (n = 5): setup and onboarding need improvement. Two KLSD insights directly drive our v2 redesigns: hand-only privacy with side-body framing, and bold animated motion guides.',
-      'TRANSITION → Now let’s move from findings into our Before vs. After redesigns.',
+      'TRANSITION → Now let’s move from findings into our Before vs After redesigns.',
     ],
   },
   {
-    id: 22,
-    num: '22',
-    eyebrow: 'HIJAIYAH V2 REDESIGN',
+    id: 27,
+    num: '27',
+    eyebrow: 'SECTION 06',
     label: 'Before vs After',
-    targetSeconds: 6,
+    targetSeconds: 4,
     notes: [
       'Clean pause slide introducing the Before vs After UI redesigns.',
       'TRANSITION → Press ↓ to start with Redesign 01: Live Camera Calibration.',
@@ -466,8 +521,8 @@ export const SLIDES: SlideMeta[] = [
   },
   ...redesignSlides,
   {
-    id: 38,
-    num: '38',
+    id: 43,
+    num: '43',
     eyebrow: 'PROJECT MONTAGE',
     label: 'Montage Video (2:16)',
     targetSeconds: 45,
@@ -477,8 +532,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 39,
-    num: '39',
+    id: 44,
+    num: '44',
     eyebrow: 'VALIDATION',
     label: 'Round Two & Takeaway',
     targetSeconds: 25,
@@ -489,8 +544,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 40,
-    num: '40',
+    id: 45,
+    num: '45',
     eyebrow: 'DISCUSSION',
     label: 'Q & A',
     targetSeconds: 10,
@@ -500,8 +555,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 41,
-    num: '41',
+    id: 46,
+    num: '46',
     eyebrow: 'CLOSING',
     label: 'Thank You',
     targetSeconds: 10,

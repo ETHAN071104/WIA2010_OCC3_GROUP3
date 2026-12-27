@@ -367,9 +367,63 @@ function Slide05TwoGoals() {
 }
 
 /* ============================================================================
-   SLIDE 06 — RESEARCH → DESIGN (1 / 2): BIGGER % & BULLETS, NO 57/58 BLOAT, RIGHT TITLE
+   REUSABLE MINIMALIST CHAPTER DIVIDER SLIDE (PURE BAUHAUS TYPOGRAPHY)
    ============================================================================ */
-function Slide06ResearchDesign1() {
+function ChapterDividerSlide({
+  num,
+  eyebrow,
+  children,
+}: {
+  num: string;
+  eyebrow: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <SlideShell
+      num={num}
+      eyebrow={eyebrow}
+      background={
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full bg-bauhaus-blue/15"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 -bottom-24 h-[300px] w-[300px] rounded-full bg-bauhaus-yellow/75"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[14%] bottom-[16%] h-[88px] w-[88px] rounded-full bg-bauhaus-red/90"
+          />
+        </>
+      }
+    >
+      <div className="col-span-12 flex flex-col items-center justify-center text-center py-6">
+        <BauhausTriad size={14} />
+        <h2
+          className="swiss-hero m-0 mt-7 text-bauhaus-black whitespace-nowrap"
+          style={{ fontSize: 'clamp(64px, 8.0cqw, 120px)' }}
+        >
+          {children}
+        </h2>
+      </div>
+    </SlideShell>
+  );
+}
+
+function Slide06DividerUserResearch() {
+  return (
+    <ChapterDividerSlide num="06" eyebrow="SECTION 01">
+      User <span className="text-bauhaus-blue">Research</span>
+    </ChapterDividerSlide>
+  );
+}
+
+/* ============================================================================
+   SLIDE 07 — RESEARCH → DESIGN (1 / 2): BIGGER % & BULLETS, NO 57/58 BLOAT, RIGHT TITLE
+   ============================================================================ */
+function Slide07ResearchDesign1() {
   const rows = [
     {
       stat: '98.3%',
@@ -389,7 +443,7 @@ function Slide06ResearchDesign1() {
 
   return (
     <SlideShell
-      num="06"
+      num="07"
       eyebrow="USER RESEARCH → DESIGN (1 / 2)"
       titleAlign="right"
       title={
@@ -435,9 +489,9 @@ function Slide06ResearchDesign1() {
 }
 
 /* ============================================================================
-   SLIDE 07 — RESEARCH → DESIGN (2 / 2): SAME BOLD HIGH-IMPACT FORMAT
+   SLIDE 08 — RESEARCH → DESIGN (2 / 2): SAME BOLD HIGH-IMPACT FORMAT
    ============================================================================ */
-function Slide07ResearchDesign2() {
+function Slide08ResearchDesign2() {
   const rows = [
     {
       stat: '57.9%',
@@ -457,7 +511,7 @@ function Slide07ResearchDesign2() {
 
   return (
     <SlideShell
-      num="07"
+      num="08"
       eyebrow="USER RESEARCH → DESIGN (2 / 2)"
       titleAlign="right"
       title={
@@ -559,23 +613,31 @@ function PersonaSingleSlide({ p }: { p: PersonaSlideData }) {
   );
 }
 
-function Slide08PersonaAiman() {
+function Slide09DividerUserPersona() {
+  return (
+    <ChapterDividerSlide num="09" eyebrow="SECTION 02">
+      User <span className="text-bauhaus-red">Persona</span>
+    </ChapterDividerSlide>
+  );
+}
+
+function Slide10PersonaAiman() {
   return <PersonaSingleSlide p={PERSONAS[0]} />;
 }
-function Slide09PersonaAishah() {
+function Slide11PersonaAishah() {
   return <PersonaSingleSlide p={PERSONAS[1]} />;
 }
-function Slide10PersonaFaizal() {
+function Slide12PersonaFaizal() {
   return <PersonaSingleSlide p={PERSONAS[2]} />;
 }
 
 /* ============================================================================
-   SLIDE 11 — SELF-CRITIQUE: AGE-GAP VISUAL COMPARISON CHART
+   SLIDE 13 — SELF-CRITIQUE: AGE-GAP VISUAL COMPARISON CHART
    ============================================================================ */
-function Slide11AgeGapCritique() {
+function Slide13AgeGapCritique() {
   return (
     <SlideShell
-      num="11"
+      num="13"
       eyebrow="CRITICAL UX REFLECTION"
       title={
         <>
@@ -624,10 +686,18 @@ function Slide11AgeGapCritique() {
   );
 }
 
+function Slide14DividerAppArchitecture() {
+  return (
+    <ChapterDividerSlide num="14" eyebrow="SECTION 03">
+      App <span className="text-bauhaus-blue">Architecture</span>
+    </ChapterDividerSlide>
+  );
+}
+
 /* ============================================================================
-   SLIDE 12 — MODE 1 OF 2: RESEARCH RECORDING (3 KEY REAL UI SCREENS!)
+   SLIDE 15 — MODE 1 OF 2: RESEARCH RECORDING (3 KEY REAL UI SCREENS!)
    ============================================================================ */
-function Slide12ModeResearch() {
+function Slide15ModeResearch() {
   const { isStatic } = useSlideAnimation();
   const steps = [
     {
@@ -652,7 +722,7 @@ function Slide12ModeResearch() {
 
   return (
     <SlideShell
-      num="12"
+      num="15"
       eyebrow="APP ARCHITECTURE · MODE 1 OF 2"
       title={
         <>
@@ -702,9 +772,9 @@ function Slide12ModeResearch() {
 }
 
 /* ============================================================================
-   SLIDE 13 — MODE 2 OF 2: SELF-PACED PRACTICE (3 KEY REAL UI SCREENS!)
+   SLIDE 16 — MODE 2 OF 2: SELF-PACED PRACTICE (3 KEY REAL UI SCREENS!)
    ============================================================================ */
-function Slide13ModePractice() {
+function Slide16ModePractice() {
   const { isStatic } = useSlideAnimation();
   const steps = [
     {
@@ -729,7 +799,7 @@ function Slide13ModePractice() {
 
   return (
     <SlideShell
-      num="13"
+      num="16"
       eyebrow="APP ARCHITECTURE · MODE 2 OF 2"
       title={
         <>
@@ -779,12 +849,12 @@ function Slide13ModePractice() {
 }
 
 /* ============================================================================
-   SLIDE 14 — VISUAL & ACCESSIBILITY CRAFT (LIGHT CANVAS, NO HEX BLOATWARE!)
+   SLIDE 17 — VISUAL & ACCESSIBILITY CRAFT (LIGHT CANVAS, NO HEX BLOATWARE!)
    ============================================================================ */
-function Slide14DesignSystem() {
+function Slide17DesignSystem() {
   return (
     <SlideShell
-      num="14"
+      num="17"
       eyebrow="VISUAL DESIGN & ACCESSIBILITY"
       title={
         <>
@@ -861,10 +931,18 @@ function Slide14DesignSystem() {
   );
 }
 
+function Slide18DividerFieldEvaluation() {
+  return (
+    <ChapterDividerSlide num="18" eyebrow="SECTION 04">
+      Field <span className="text-bauhaus-red">Evaluation</span>
+    </ChapterDividerSlide>
+  );
+}
+
 /* ============================================================================
-   SLIDE 15 — FIELD EVALUATION 1 / 3: IN-PERSON KLSD VISITS (2 REAL CENTER PHOTOS!)
+   SLIDE 19 — FIELD EVALUATION 1 / 3: IN-PERSON KLSD VISITS (2 REAL CENTER PHOTOS!)
    ============================================================================ */
-function Slide15FieldInPerson() {
+function Slide19FieldInPerson() {
   const { isStatic } = useSlideAnimation();
   const counts = [
     { val: '19', label: 'Screens audited', color: 'text-bauhaus-red' },
@@ -875,7 +953,7 @@ function Slide15FieldInPerson() {
 
   return (
     <SlideShell
-      num="15"
+      num="19"
       eyebrow="FIELD EVALUATION · 1 OF 3 · KLSD DEAF CENTER"
       title={
         <>
@@ -937,14 +1015,14 @@ function Slide15FieldInPerson() {
 }
 
 /* ============================================================================
-   SLIDE 16 — FIELD EVALUATION 2 / 3: REMOTE ONLINE BRIEFING
+   SLIDE 20 — FIELD EVALUATION 2 / 3: REMOTE ONLINE BRIEFING
    ============================================================================ */
-function Slide16FieldRemote() {
+function Slide20FieldRemote() {
   const { isStatic } = useSlideAnimation();
 
   return (
     <SlideShell
-      num="16"
+      num="20"
       eyebrow="FIELD EVALUATION · 2 OF 3 · REMOTE SESSION"
       title={
         <>
@@ -977,9 +1055,9 @@ function Slide16FieldRemote() {
 }
 
 /* ============================================================================
-   SLIDE 17 — FIELD EVALUATION 3 / 3: REAL USER TESTING CLIPS (LIGHT PAPER CANVAS!)
+   SLIDE 21 — FIELD EVALUATION 3 / 3: REAL USER TESTING CLIPS (LIGHT PAPER CANVAS!)
    ============================================================================ */
-function Slide17LiveTestingClips() {
+function Slide21LiveTestingClips() {
   const { isStatic } = useSlideAnimation();
 
   const clips = [
@@ -1017,7 +1095,7 @@ function Slide17LiveTestingClips() {
 
   return (
     <SlideShell
-      num="17"
+      num="21"
       eyebrow="FIELD EVALUATION · 3 OF 3 · REAL FOOTAGE"
       title={
         <>
@@ -1071,10 +1149,18 @@ function Slide17LiveTestingClips() {
   );
 }
 
+function Slide22DividerKeyFindings() {
+  return (
+    <ChapterDividerSlide num="22" eyebrow="SECTION 05">
+      Key <span className="text-bauhaus-red">Findings</span>
+    </ChapterDividerSlide>
+  );
+}
+
 /* ============================================================================
-   SLIDE 18 — KEY FINDING 01 (PART 1): VISUAL 8-SIGNER ICON MATRIX + CHART!
+   SLIDE 23 — KEY FINDING 01 (PART 1): VISUAL 8-SIGNER ICON MATRIX + CHART!
    ============================================================================ */
-function Slide18FindingChart() {
+function Slide23FindingChart() {
   const signers = [
     { id: 'B', status: 'clean', label: 'Error-Free' },
     { id: 'E', status: 'clean', label: 'Error-Free' },
@@ -1088,7 +1174,7 @@ function Slide18FindingChart() {
 
   return (
     <SlideShell
-      num="18"
+      num="23"
       eyebrow="KEY FINDING 01 · TASK 1 VIDEO AUDIT (8 SIGNERS)"
       title={
         <>
@@ -1160,9 +1246,9 @@ function Slide18FindingChart() {
 }
 
 /* ============================================================================
-   SLIDE 19 — KEY FINDING 01 (PART 2): 3 VISUAL FAILURE DIAGRAMS (INSTANT GRASP!)
+   SLIDE 24 — KEY FINDING 01 (PART 2): 3 VISUAL FAILURE DIAGRAMS (INSTANT GRASP!)
    ============================================================================ */
-function Slide19FailureDiagrams() {
+function Slide24FailureDiagrams() {
   const items = [
     {
       diagram: <ReversedOrderDiagram className="h-[104px] w-full" />,
@@ -1186,7 +1272,7 @@ function Slide19FailureDiagrams() {
 
   return (
     <SlideShell
-      num="19"
+      num="24"
       eyebrow="KEY FINDING 01 · WHY ERRORS HAPPENED"
       title={
         <>
@@ -1215,12 +1301,12 @@ function Slide19FailureDiagrams() {
 }
 
 /* ============================================================================
-   SLIDE 20 — KEY FINDING 02 (SCORES FIRST): SUS ITEM SCORES Q1–Q10
+   SLIDE 25 — KEY FINDING 02 (SCORES FIRST): SUS ITEM SCORES Q1–Q10
    ============================================================================ */
-function Slide20SusQuestions() {
+function Slide25SusQuestions() {
   return (
     <SlideShell
-      num="20"
+      num="25"
       eyebrow="KEY FINDING 02 · SUS SCORES (Q1–Q10)"
       title={
         <>
@@ -1280,12 +1366,12 @@ function Slide20SusQuestions() {
 }
 
 /* ============================================================================
-   SLIDE 21 — KEY FINDING 02 (VERDICT + CUSTOM VISUAL SPRITES!)
+   SLIDE 26 — KEY FINDING 02 (VERDICT + CUSTOM VISUAL SPRITES!)
    ============================================================================ */
-function Slide21SusDiagnosis() {
+function Slide26SusDiagnosis() {
   return (
     <SlideShell
-      num="21"
+      num="26"
       eyebrow="KEY FINDING 02 · SUS VERDICT & DEAF VOICES"
       title={
         <>
@@ -1362,42 +1448,15 @@ function Slide21SusDiagnosis() {
 }
 
 /* ============================================================================
-   SLIDE 22 — PURE MINIMALIST CHAPTER DIVIDER: "Before vs After"
+   SLIDE 27 — PURE MINIMALIST CHAPTER DIVIDER: "Before vs After"
    ============================================================================ */
-function Slide22BeforeAfterIntro() {
+function Slide27BeforeAfterIntro() {
   return (
-    <SlideShell
-      num="22"
-      eyebrow="HIJAIYAH V2 REDESIGN"
-      background={
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full bg-bauhaus-blue/15"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-24 -bottom-24 h-[300px] w-[300px] rounded-full bg-bauhaus-yellow/75"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-[14%] bottom-[16%] h-[88px] w-[88px] rounded-full bg-bauhaus-red/90"
-          />
-        </>
-      }
-    >
-      <div className="col-span-12 flex flex-col items-center justify-center text-center py-6">
-        <BauhausTriad size={14} />
-        <h2
-          className="swiss-hero m-0 mt-7 text-bauhaus-black"
-          style={{ fontSize: 'clamp(72px, 8.8cqw, 132px)' }}
-        >
-          <span className="text-bauhaus-red">Before</span>{' '}
-          <span className="font-normal text-bauhaus-slate">vs</span>{' '}
-          <span className="text-bauhaus-blue">After</span>
-        </h2>
-      </div>
-    </SlideShell>
+    <ChapterDividerSlide num="27" eyebrow="SECTION 06">
+      <span className="text-bauhaus-red">Before</span>{' '}
+      <span className="font-normal text-bauhaus-slate">vs</span>{' '}
+      <span className="text-bauhaus-blue">After</span>
+    </ChapterDividerSlide>
   );
 }
 
@@ -1541,7 +1600,7 @@ function BeforeAfterTrilogySlide({
 
 const REDESIGN_TRILOGY_COMPONENTS: React.ComponentType[] = BEFORE_AFTER_CASES.flatMap(
   (item, idx) => {
-    const base = 23 + idx * 3;
+    const base = 28 + idx * 3;
     const CompareSlide = () => (
       <BeforeAfterTrilogySlide item={item} slideNum={String(base).padStart(2, '0')} mode="compare" />
     );
@@ -1564,14 +1623,14 @@ const REDESIGN_TRILOGY_COMPONENTS: React.ComponentType[] = BEFORE_AFTER_CASES.fl
 );
 
 /* ============================================================================
-   SLIDE 38 — PROJECT MONTAGE VIDEO (EMBEDDED FULL HD 1080P VIDEO ON WARM CANVAS!)
+   SLIDE 43 — PROJECT MONTAGE VIDEO (EMBEDDED FULL HD 1080P VIDEO ON WARM CANVAS!)
    ============================================================================ */
-function Slide38MontageVideo() {
+function Slide43MontageVideo() {
   const { isStatic } = useSlideAnimation();
 
   return (
     <SlideShell
-      num="38"
+      num="43"
       eyebrow="PROJECT MONTAGE · VIDEO"
       title={
         <>
@@ -1609,9 +1668,9 @@ function Slide38MontageVideo() {
 }
 
 /* ============================================================================
-   SLIDE 39 — ROUND TWO VALIDATION & TAKEAWAY (LIGHT PAPER, NO STORE BADGES!)
+   SLIDE 44 — ROUND TWO VALIDATION & TAKEAWAY (LIGHT PAPER, NO STORE BADGES!)
    ============================================================================ */
-function Slide39Validation() {
+function Slide44Validation() {
   const metrics = [
     { num: '01', title: 'Error-Free Rate', desc: 'Separate from raw finish rate', color: 'bg-bauhaus-red' },
     { num: '02', title: 'RTL Order Accuracy', desc: 'Zero reversed Arabic words', color: 'bg-bauhaus-blue' },
@@ -1621,7 +1680,7 @@ function Slide39Validation() {
 
   return (
     <SlideShell
-      num="39"
+      num="44"
       eyebrow="ROUND TWO VALIDATION"
       title={
         <>
@@ -1662,12 +1721,12 @@ function Slide39Validation() {
 }
 
 /* ============================================================================
-   SLIDE 40 — DEDICATED Q & A SLIDE (LIGHT WARM CANVAS)
+   SLIDE 45 — DEDICATED Q & A SLIDE (LIGHT WARM CANVAS)
    ============================================================================ */
-function Slide40QnA() {
+function Slide45QnA() {
   return (
     <SlideShell
-      num="40"
+      num="45"
       eyebrow="DISCUSSION"
       background={
         <>
@@ -1701,13 +1760,13 @@ function Slide40QnA() {
 }
 
 /* ============================================================================
-   SLIDE 41 — DEDICATED THANK YOU SLIDE WITH PRISMA / KLSD GROUP VISIT PHOTO!
+   SLIDE 46 — DEDICATED THANK YOU SLIDE WITH PRISMA / KLSD GROUP VISIT PHOTO!
    ============================================================================ */
-function Slide41ThankYou() {
+function Slide46ThankYou() {
   const { isStatic } = useSlideAnimation();
 
   return (
-    <SlideShell num="41" eyebrow="CLOSING">
+    <SlideShell num="46" eyebrow="CLOSING">
       <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center gap-5">
         <BauhausTriad size={15} />
         <h2
@@ -1755,26 +1814,31 @@ export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide03Problem,
   Slide04TahjaLive,
   Slide05TwoGoals,
-  Slide06ResearchDesign1,
-  Slide07ResearchDesign2,
-  Slide08PersonaAiman,
-  Slide09PersonaAishah,
-  Slide10PersonaFaizal,
-  Slide11AgeGapCritique,
-  Slide12ModeResearch,
-  Slide13ModePractice,
-  Slide14DesignSystem,
-  Slide15FieldInPerson,
-  Slide16FieldRemote,
-  Slide17LiveTestingClips,
-  Slide18FindingChart,
-  Slide19FailureDiagrams,
-  Slide20SusQuestions,
-  Slide21SusDiagnosis,
-  Slide22BeforeAfterIntro,
+  Slide06DividerUserResearch,
+  Slide07ResearchDesign1,
+  Slide08ResearchDesign2,
+  Slide09DividerUserPersona,
+  Slide10PersonaAiman,
+  Slide11PersonaAishah,
+  Slide12PersonaFaizal,
+  Slide13AgeGapCritique,
+  Slide14DividerAppArchitecture,
+  Slide15ModeResearch,
+  Slide16ModePractice,
+  Slide17DesignSystem,
+  Slide18DividerFieldEvaluation,
+  Slide19FieldInPerson,
+  Slide20FieldRemote,
+  Slide21LiveTestingClips,
+  Slide22DividerKeyFindings,
+  Slide23FindingChart,
+  Slide24FailureDiagrams,
+  Slide25SusQuestions,
+  Slide26SusDiagnosis,
+  Slide27BeforeAfterIntro,
   ...REDESIGN_TRILOGY_COMPONENTS,
-  Slide38MontageVideo,
-  Slide39Validation,
-  Slide40QnA,
-  Slide41ThankYou,
+  Slide43MontageVideo,
+  Slide44Validation,
+  Slide45QnA,
+  Slide46ThankYou,
 ];
