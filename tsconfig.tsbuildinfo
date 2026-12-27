@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/deckchrome.tsx","./src/components/mediacontext.tsx","./src/components/motionprimitives.tsx","./src/components/overviewmodal.tsx","./src/components/presenterview.tsx","./src/components/slidethumbnail.tsx","./src/components/slides.tsx","./src/data/deckdata.ts","./src/hooks/usedecknavigation.ts"],"version":"5.9.3"}
