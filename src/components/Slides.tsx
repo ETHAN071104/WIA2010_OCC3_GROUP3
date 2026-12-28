@@ -1,13 +1,23 @@
 import React from 'react';
 import {
+  AlertTriangle,
+  ArrowDown,
   ArrowRight,
+  BookOpen,
   Check,
   CheckCircle2,
-  Film,
+  Cpu,
+  Globe,
+  Hand,
+  Home,
   MessageCircleQuestion,
   RotateCcw,
+  Settings,
+  ShieldCheck,
   Smartphone,
   User,
+  Users,
+  Video,
 } from 'lucide-react';
 import {
   BEFORE_AFTER_CASES,
@@ -421,9 +431,96 @@ function Slide06DividerUserResearch() {
 }
 
 /* ============================================================================
-   SLIDE 07 — RESEARCH → DESIGN (1 / 2): BIGGER % & BULLETS, NO 57/58 BLOAT, RIGHT TITLE
+   SLIDE 07 — USER RESEARCH INFOGRAPHIC (N = 59 SURVEY AT A GLANCE)
    ============================================================================ */
-function Slide07ResearchDesign1() {
+function Slide07Infographic() {
+  const headlineStats = [
+    { val: '98.3%', label: 'Deaf / Hard of Hearing', bg: 'bg-bauhaus-red text-bauhaus-cream' },
+    { val: '72.9%', label: 'Aged 45 or Above', bg: 'bg-bauhaus-blue text-bauhaus-cream' },
+    { val: '57.9%', label: 'Sign Continuously', bg: 'bg-bauhaus-yellow text-bauhaus-black' },
+    { val: '51.7%', label: 'Hold Phone One-Handed', bg: 'bg-bauhaus-black text-bauhaus-cream' },
+  ];
+
+  const accessNeeds = [
+    { label: 'BM Instructions', count: 42, pct: 75, fill: 'bg-bauhaus-blue' },
+    { label: 'BIM Sign Videos', count: 31, pct: 55, fill: 'bg-bauhaus-red' },
+    { label: 'Visual Captions', count: 29, pct: 52, fill: 'bg-bauhaus-yellow' },
+    { label: 'Adjustable Text Size', count: 27, pct: 48, fill: 'bg-bauhaus-black' },
+  ];
+
+  return (
+    <SlideShell
+      num="07"
+      eyebrow="USER RESEARCH · INFOGRAPHIC"
+      title={
+        <>
+          Survey <span className="text-bauhaus-blue">Infographic.</span>
+        </>
+      }
+      titleRight={
+        <span className="rounded-full bg-bauhaus-black px-5 py-1.5 mono text-[14px] font-extrabold text-bauhaus-yellow">
+          N = 59 Respondents
+        </span>
+      }
+    >
+      {/* Left 5 cols: 2x2 Bauhaus visual stat tiles */}
+      <div className="col-span-12 @3xl:col-span-5 grid grid-cols-2 gap-4">
+        {headlineStats.map((s) => (
+          <div
+            key={s.label}
+            className={`flex flex-col justify-between rounded-3xl p-5 shadow-sm ${s.bg}`}
+          >
+            <div className="text-[42px] font-extrabold leading-none tabular">{s.val}</div>
+            <div className="mt-3 text-[18px] font-extrabold leading-snug">{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Right 7 cols: Accessibility requests bar chart + Returning preference strip */}
+      <div className="col-span-12 @3xl:col-span-7 flex flex-col justify-between gap-4">
+        <div className="rounded-3xl bg-white/90 p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <span className="mono text-[13.5px] font-extrabold uppercase tracking-[0.12em] text-bauhaus-blue">
+              Top Accessibility Needs
+            </span>
+            <span className="mono text-[13px] font-bold text-bauhaus-slate">n = 56 Malay group</span>
+          </div>
+          <div className="flex flex-col gap-3.5">
+            {accessNeeds.map((n) => (
+              <div key={n.label} className="grid grid-cols-12 items-center gap-3">
+                <div className="col-span-5 text-[19px] font-extrabold text-bauhaus-black">
+                  {n.label}
+                </div>
+                <div className="col-span-6 h-5 overflow-hidden rounded-full bg-bauhaus-sand">
+                  <div className={`h-full rounded-full ${n.fill}`} style={{ width: `${n.pct}%` }} />
+                </div>
+                <div className="col-span-1 text-right mono text-[19px] font-extrabold text-bauhaus-black tabular">
+                  {n.count}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-bauhaus-yellow px-6 py-3.5 text-bauhaus-black">
+          <span className="mono text-[13px] font-extrabold uppercase tracking-[0.12em]">
+            Next Session Goal
+          </span>
+          <div className="flex items-center gap-5 text-[18px] font-extrabold">
+            <span>New Material · 20</span>
+            <span>Repeat Hard · 17</span>
+            <span>Resume · 12</span>
+          </div>
+        </div>
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
+   SLIDE 08 — RESEARCH → DESIGN (1 / 2): BIGGER % & BULLETS, NO 57/58 BLOAT, RIGHT TITLE
+   ============================================================================ */
+function Slide08ResearchDesign1() {
   const rows = [
     {
       stat: '98.3%',
@@ -443,7 +540,7 @@ function Slide07ResearchDesign1() {
 
   return (
     <SlideShell
-      num="07"
+      num="08"
       eyebrow="USER RESEARCH → DESIGN (1 / 2)"
       titleAlign="right"
       title={
@@ -489,9 +586,9 @@ function Slide07ResearchDesign1() {
 }
 
 /* ============================================================================
-   SLIDE 08 — RESEARCH → DESIGN (2 / 2): SAME BOLD HIGH-IMPACT FORMAT
+   SLIDE 09 — RESEARCH → DESIGN (2 / 2): SAME BOLD HIGH-IMPACT FORMAT
    ============================================================================ */
-function Slide08ResearchDesign2() {
+function Slide09ResearchDesign2() {
   const rows = [
     {
       stat: '57.9%',
@@ -511,7 +608,7 @@ function Slide08ResearchDesign2() {
 
   return (
     <SlideShell
-      num="08"
+      num="09"
       eyebrow="USER RESEARCH → DESIGN (2 / 2)"
       titleAlign="right"
       title={
@@ -613,31 +710,31 @@ function PersonaSingleSlide({ p }: { p: PersonaSlideData }) {
   );
 }
 
-function Slide09DividerUserPersona() {
+function Slide10DividerUserPersona() {
   return (
-    <ChapterDividerSlide num="09" eyebrow="SECTION 02">
+    <ChapterDividerSlide num="10" eyebrow="SECTION 02">
       User <span className="text-bauhaus-red">Persona</span>
     </ChapterDividerSlide>
   );
 }
 
-function Slide10PersonaAiman() {
+function Slide11PersonaAiman() {
   return <PersonaSingleSlide p={PERSONAS[0]} />;
 }
-function Slide11PersonaAishah() {
+function Slide12PersonaAishah() {
   return <PersonaSingleSlide p={PERSONAS[1]} />;
 }
-function Slide12PersonaFaizal() {
+function Slide13PersonaFaizal() {
   return <PersonaSingleSlide p={PERSONAS[2]} />;
 }
 
 /* ============================================================================
-   SLIDE 13 — SELF-CRITIQUE: AGE-GAP VISUAL COMPARISON CHART
+   SLIDE 14 — SELF-CRITIQUE: AGE-GAP VISUAL COMPARISON CHART
    ============================================================================ */
-function Slide13AgeGapCritique() {
+function Slide14AgeGapCritique() {
   return (
     <SlideShell
-      num="13"
+      num="14"
       eyebrow="CRITICAL UX REFLECTION"
       title={
         <>
@@ -686,18 +783,254 @@ function Slide13AgeGapCritique() {
   );
 }
 
-function Slide14DividerAppArchitecture() {
+function Slide15DividerAppArchitecture() {
   return (
-    <ChapterDividerSlide num="14" eyebrow="SECTION 03">
+    <ChapterDividerSlide num="15" eyebrow="SECTION 03">
       App <span className="text-bauhaus-blue">Architecture</span>
     </ChapterDividerSlide>
   );
 }
 
 /* ============================================================================
-   SLIDE 15 — MODE 1 OF 2: RESEARCH RECORDING (3 KEY REAL UI SCREENS!)
+   SLIDE 16 — USER TASK LIST CLASSIFIED BY TYPE (EVENT / DATA / BOTH)
    ============================================================================ */
-function Slide15ModeResearch() {
+function Slide16UserTaskList() {
+  const tasks = [
+    {
+      code: 'S1',
+      title: 'First Visit & Consent Opt-Out',
+      action: 'Choose language, decline research & open practice',
+      type: 'EVENT',
+      why: 'UI routing & consent choice',
+      badge: 'bg-bauhaus-blue text-bauhaus-cream',
+    },
+    {
+      code: 'S2',
+      title: '0.5× Motion Guide Replay',
+      action: 'Enlarge hand guide & replay slow-mo muted',
+      type: 'EVENT',
+      why: 'Visual playback control',
+      badge: 'bg-bauhaus-blue text-bauhaus-cream',
+    },
+    {
+      code: 'S3',
+      title: 'Single-Letter RTL Undo',
+      action: 'Fix last letter in Sandbox keeping earlier order',
+      type: 'EVENT',
+      why: 'Live UI buffer edit',
+      badge: 'bg-bauhaus-blue text-bauhaus-cream',
+    },
+    {
+      code: 'S4 · T1–T3',
+      title: 'Prompted Whole-Word Recording',
+      action: 'Sign word, retake, compare Take 1/2 & save clip',
+      type: 'BOTH',
+      why: 'Live take UI + ML dataset write',
+      badge: 'bg-bauhaus-red text-bauhaus-cream',
+    },
+    {
+      code: 'S5',
+      title: 'Return & Resume Progress',
+      action: 'Locate unfinished word & check Saved vs Pending',
+      type: 'DATA',
+      why: 'Persistent session & sync state',
+      badge: 'bg-bauhaus-yellow text-bauhaus-black',
+    },
+  ];
+
+  return (
+    <SlideShell
+      num="16"
+      eyebrow="USER TASK LIST · TASK CLASSIFICATION"
+      title={
+        <>
+          User tasks: <span className="text-bauhaus-blue">Event, Data &amp; Both.</span>
+        </>
+      }
+      titleRight={
+        <div className="flex items-center gap-2">
+          <span className="rounded-full bg-bauhaus-blue px-3.5 py-1 mono text-[12.5px] font-extrabold text-bauhaus-cream">
+            EVENT
+          </span>
+          <span className="rounded-full bg-bauhaus-yellow px-3.5 py-1 mono text-[12.5px] font-extrabold text-bauhaus-black">
+            DATA
+          </span>
+          <span className="rounded-full bg-bauhaus-red px-3.5 py-1 mono text-[12.5px] font-extrabold text-bauhaus-cream">
+            BOTH
+          </span>
+        </div>
+      }
+    >
+      <div className="col-span-12 flex flex-col gap-3 rounded-3xl bg-white/90 p-6 shadow-sm">
+        {tasks.map((t) => (
+          <div
+            key={t.code}
+            className="grid grid-cols-12 items-center gap-4 rounded-2xl bg-bauhaus-sand/45 px-5 py-3"
+          >
+            <div className="col-span-2">
+              <span className="inline-block rounded-xl bg-bauhaus-black px-3 py-1 mono text-[13.5px] font-extrabold text-bauhaus-yellow">
+                {t.code}
+              </span>
+            </div>
+            <div className="col-span-6">
+              <div className="text-[20px] font-extrabold leading-tight text-bauhaus-black">
+                {t.title}
+              </div>
+              <div className="mt-0.5 text-[16px] font-semibold text-bauhaus-slate">{t.action}</div>
+            </div>
+            <div className="col-span-4 flex items-center justify-end gap-3">
+              <span className="text-[15px] font-bold text-bauhaus-slate text-right">{t.why}</span>
+              <span
+                className={`w-[82px] shrink-0 rounded-full py-1.5 text-center mono text-[13px] font-extrabold tracking-[0.06em] ${t.badge}`}
+              >
+                {t.type}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
+   SLIDE 17 — INFORMATION ARCHITECTURE (2-TIER BAUHAUS SITEMAP DIAGRAM)
+   ============================================================================ */
+function Slide17InfoArchitecture() {
+  const onboarding = ['Welcome (EN/BM/AR)', 'Signing Setup', 'Research Consent', 'Calibration'];
+
+  const tabs = [
+    {
+      num: '01',
+      name: 'Home Hub',
+      icon: Home,
+      ring: 'ring-bauhaus-black/20',
+      badge: 'bg-bauhaus-black text-bauhaus-yellow',
+      items: ['Resume Session', 'Try New Material', 'Review Difficult'],
+    },
+    {
+      num: '02',
+      name: 'Record · Mode 1',
+      icon: Video,
+      ring: 'ring-bauhaus-blue/35',
+      badge: 'bg-bauhaus-blue text-bauhaus-cream',
+      items: ['Locked Word Prompt', 'Continuous Take', 'Review & Save (13/25)'],
+    },
+    {
+      num: '03',
+      name: 'Sandbox · Mode 2',
+      icon: Hand,
+      ring: 'ring-bauhaus-red/35',
+      badge: 'bg-bauhaus-red text-bauhaus-cream',
+      items: ['Free Sign-to-Text', 'Untimed RTL Tiles', 'Manual Re-Sign / Undo'],
+    },
+    {
+      num: '04',
+      name: 'Dictionary',
+      icon: BookOpen,
+      ring: 'ring-bauhaus-yellow',
+      badge: 'bg-bauhaus-yellow text-bauhaus-black',
+      items: ['28 Hijaiyah Letters', 'Arabic / Rumi Search', '0.5× Motion Guide'],
+    },
+  ];
+
+  return (
+    <SlideShell
+      num="17"
+      eyebrow="INFORMATION ARCHITECTURE"
+      title={
+        <>
+          Flat, predictable <span className="text-bauhaus-blue">navigation tree.</span>
+        </>
+      }
+      titleRight={
+        <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 mono text-[13.5px] font-extrabold text-bauhaus-black shadow-sm ring-1 ring-bauhaus-black/15">
+          <Settings className="h-4 w-4 text-bauhaus-blue" />
+          Header: Settings (Mirror · Rumi · Consent)
+        </span>
+      }
+    >
+      <div className="col-span-12 flex flex-col gap-4">
+        {/* Tier 1: Linear Onboarding Flow + Consent Decline Bypass */}
+        <div className="rounded-3xl bg-white/90 px-6 py-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="mono text-[13px] font-extrabold uppercase tracking-[0.12em] text-bauhaus-slate">
+              Tier 1 · First-Time Onboarding Entry
+            </span>
+            <span className="rounded-full bg-bauhaus-yellow px-4 py-1 mono text-[12.5px] font-extrabold text-bauhaus-black">
+              Decline Consent → Direct to Practice
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            {onboarding.map((step, idx) => (
+              <React.Fragment key={step}>
+                <div
+                  className={`flex-1 rounded-2xl px-3 py-2.5 text-center text-[17px] font-extrabold ${
+                    idx === 2
+                      ? 'bg-bauhaus-red/10 text-bauhaus-red ring-2 ring-bauhaus-red/30'
+                      : 'bg-bauhaus-sand/70 text-bauhaus-black'
+                  }`}
+                >
+                  {step}
+                </div>
+                <ArrowRight className="h-5 w-5 shrink-0 text-bauhaus-slate stroke-[2.6]" />
+              </React.Fragment>
+            ))}
+            <div className="flex-1 rounded-2xl bg-bauhaus-blue px-3 py-2.5 text-center text-[17px] font-extrabold text-bauhaus-cream">
+              Home Hub
+            </div>
+          </div>
+        </div>
+
+        {/* Clean visual branch arrow */}
+        <div className="flex justify-center -my-1.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-bauhaus-yellow text-bauhaus-black">
+            <ArrowDown className="h-5 w-5 stroke-[3]" />
+          </div>
+        </div>
+
+        {/* Tier 2: 4 Fixed Bottom Navigation Tabs */}
+        <div className="grid grid-cols-1 @3xl:grid-cols-4 gap-4">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <div
+                key={tab.name}
+                className={`flex flex-col rounded-3xl bg-white/95 p-5 shadow-sm ring-2 ${tab.ring}`}
+              >
+                <div className="flex items-center gap-2.5 mb-3">
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${tab.badge}`}
+                  >
+                    <Icon className="h-5 w-5 stroke-[2.4]" />
+                  </span>
+                  <div className="text-[19px] font-extrabold leading-tight text-bauhaus-black">
+                    {tab.name}
+                  </div>
+                </div>
+                <ul className="m-0 flex flex-col gap-2 pl-0 list-none">
+                  {tab.items.map((it) => (
+                    <li
+                      key={it}
+                      className="rounded-xl bg-bauhaus-sand/55 px-3 py-1.5 text-[16px] font-bold text-bauhaus-black"
+                    >
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
+   SLIDE 18 — MODE 1 OF 2: RESEARCH RECORDING (3 KEY REAL UI SCREENS!)
+   ============================================================================ */
+function Slide18ModeResearch() {
   const { isStatic } = useSlideAnimation();
   const steps = [
     {
@@ -722,7 +1055,7 @@ function Slide15ModeResearch() {
 
   return (
     <SlideShell
-      num="15"
+      num="18"
       eyebrow="APP ARCHITECTURE · MODE 1 OF 2"
       title={
         <>
@@ -772,9 +1105,9 @@ function Slide15ModeResearch() {
 }
 
 /* ============================================================================
-   SLIDE 16 — MODE 2 OF 2: SELF-PACED PRACTICE (3 KEY REAL UI SCREENS!)
+   SLIDE 19 — MODE 2 OF 2: SELF-PACED PRACTICE (3 KEY REAL UI SCREENS!)
    ============================================================================ */
-function Slide16ModePractice() {
+function Slide19ModePractice() {
   const { isStatic } = useSlideAnimation();
   const steps = [
     {
@@ -799,7 +1132,7 @@ function Slide16ModePractice() {
 
   return (
     <SlideShell
-      num="16"
+      num="19"
       eyebrow="APP ARCHITECTURE · MODE 2 OF 2"
       title={
         <>
@@ -849,12 +1182,12 @@ function Slide16ModePractice() {
 }
 
 /* ============================================================================
-   SLIDE 17 — VISUAL & ACCESSIBILITY CRAFT (LIGHT CANVAS, NO HEX BLOATWARE!)
+   SLIDE 20 — VISUAL & ACCESSIBILITY CRAFT (LIGHT CANVAS, NO HEX BLOATWARE!)
    ============================================================================ */
-function Slide17DesignSystem() {
+function Slide20DesignSystem() {
   return (
     <SlideShell
-      num="17"
+      num="20"
       eyebrow="VISUAL DESIGN & ACCESSIBILITY"
       title={
         <>
@@ -931,18 +1264,124 @@ function Slide17DesignSystem() {
   );
 }
 
-function Slide18DividerFieldEvaluation() {
+function Slide21DividerFieldEvaluation() {
   return (
-    <ChapterDividerSlide num="18" eyebrow="SECTION 04">
+    <ChapterDividerSlide num="21" eyebrow="SECTION 04">
       Field <span className="text-bauhaus-red">Evaluation</span>
     </ChapterDividerSlide>
   );
 }
 
 /* ============================================================================
-   SLIDE 19 — FIELD EVALUATION 1 / 3: IN-PERSON KLSD VISITS (2 REAL CENTER PHOTOS!)
+   SLIDE 22 — HOW WE MANAGED EVALUATION & TESTING (WHO, HOW MANY & COMMENTS)
    ============================================================================ */
-function Slide19FieldInPerson() {
+function Slide22EvalManagement() {
+  const comments = [
+    { tag: '#1', text: 'Hard to install via Google Play invite account' },
+    { tag: '#4–6', text: 'Uncomfortable facing camera — want hands-only & side signing' },
+    { tag: '#2,3,7,8', text: 'Small thin static icons hid finger motion direction' },
+    { tag: '#9', text: 'Same word stayed on screen when retaking clips' },
+  ];
+
+  return (
+    <SlideShell
+      num="22"
+      eyebrow="EVALUATION & TESTING MANAGEMENT"
+      title={
+        <>
+          How we ran <span className="text-bauhaus-blue">evaluation &amp; testing.</span>
+        </>
+      }
+    >
+      {/* Col 1: How Tasks Were Managed */}
+      <div className="col-span-12 @3xl:col-span-4 flex flex-col gap-3.5 rounded-3xl bg-white/90 p-6 shadow-sm">
+        <div className="mono text-[13.5px] font-extrabold uppercase tracking-[0.12em] text-bauhaus-blue">
+          1 · Task Protocol
+        </div>
+        <div className="rounded-2xl bg-bauhaus-sand/60 p-4">
+          <div className="text-[19px] font-extrabold text-bauhaus-black">Usability Audit</div>
+          <div className="mt-1 text-[16px] font-semibold text-bauhaus-slate">
+            19 Figma screens rated High / Medium (E1–E8)
+          </div>
+        </div>
+        <div className="rounded-2xl bg-bauhaus-sand/60 p-4">
+          <div className="text-[19px] font-extrabold text-bauhaus-black">Live Testing · Dec 21–23</div>
+          <div className="mt-1 text-[16px] font-semibold text-bauhaus-slate">
+            KLSD in-person stand + Remote BM &amp; BIM briefing
+          </div>
+        </div>
+        <div className="rounded-2xl bg-bauhaus-blue/10 p-4 ring-1 ring-bauhaus-blue/25">
+          <div className="text-[19px] font-extrabold text-bauhaus-blue">Tasks Video-Logged</div>
+          <div className="mt-1 text-[16px] font-bold text-bauhaus-black">
+            T1 (4 × 2-letter) → T2 (9 × 3-letter) → T3 (Level 1)
+          </div>
+        </div>
+      </div>
+
+      {/* Col 2: Who & How Many */}
+      <div className="col-span-12 @3xl:col-span-4 flex flex-col gap-3.5 rounded-3xl bg-white/90 p-6 shadow-sm">
+        <div className="mono text-[13.5px] font-extrabold uppercase tracking-[0.12em] text-bauhaus-red">
+          2 · Who &amp; How Many
+        </div>
+        <div className="flex items-center gap-4 rounded-2xl bg-bauhaus-sand/60 p-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bauhaus-blue text-[24px] font-extrabold text-bauhaus-cream tabular">
+            8
+          </span>
+          <div>
+            <div className="text-[19px] font-extrabold text-bauhaus-black">Deaf Signers (A–H)</div>
+            <div className="text-[15.5px] font-semibold text-bauhaus-slate">
+              8 ran T1 · 5 ran T2 · 1 ran T3
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-4 rounded-2xl bg-bauhaus-sand/60 p-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bauhaus-red text-[24px] font-extrabold text-bauhaus-cream tabular">
+            5
+          </span>
+          <div>
+            <div className="text-[19px] font-extrabold text-bauhaus-black">SUS Forms (P01–P05)</div>
+            <div className="text-[15.5px] font-semibold text-bauhaus-slate">
+              Anonymous &amp; analysed separately
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-4 rounded-2xl bg-bauhaus-yellow/45 p-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bauhaus-black text-[22px] font-extrabold text-bauhaus-yellow tabular">
+            9
+          </span>
+          <div>
+            <div className="text-[19px] font-extrabold text-bauhaus-black">KLSD Voices · Dec 26</div>
+            <div className="text-[15.5px] font-semibold text-bauhaus-black">
+              Community feedback discussion
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Col 3: Key Deaf Participant Comments */}
+      <div className="col-span-12 @3xl:col-span-4 flex flex-col gap-3 rounded-3xl bg-white/90 p-6 shadow-sm">
+        <div className="mono text-[13.5px] font-extrabold uppercase tracking-[0.12em] text-bauhaus-black">
+          3 · Deaf Participant Comments
+        </div>
+        {comments.map((c) => (
+          <div key={c.tag} className="flex items-start gap-2.5 rounded-2xl bg-bauhaus-sand/50 p-3.5">
+            <span className="shrink-0 rounded-lg bg-bauhaus-black px-2 py-0.5 mono text-[12px] font-extrabold text-bauhaus-yellow">
+              {c.tag}
+            </span>
+            <p className="m-0 text-[16.5px] font-bold leading-snug text-bauhaus-black">
+              “{c.text}”
+            </p>
+          </div>
+        ))}
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
+   SLIDE 23 — FIELD EVALUATION 1 / 3: IN-PERSON KLSD VISITS (2 REAL CENTER PHOTOS!)
+   ============================================================================ */
+function Slide23FieldInPerson() {
   const { isStatic } = useSlideAnimation();
   const counts = [
     { val: '19', label: 'Screens audited', color: 'text-bauhaus-red' },
@@ -953,7 +1392,7 @@ function Slide19FieldInPerson() {
 
   return (
     <SlideShell
-      num="19"
+      num="23"
       eyebrow="FIELD EVALUATION · 1 OF 3 · KLSD DEAF CENTER"
       title={
         <>
@@ -1015,14 +1454,14 @@ function Slide19FieldInPerson() {
 }
 
 /* ============================================================================
-   SLIDE 20 — FIELD EVALUATION 2 / 3: REMOTE ONLINE BRIEFING
+   SLIDE 24 — FIELD EVALUATION 2 / 3: REMOTE ONLINE BRIEFING
    ============================================================================ */
-function Slide20FieldRemote() {
+function Slide24FieldRemote() {
   const { isStatic } = useSlideAnimation();
 
   return (
     <SlideShell
-      num="20"
+      num="24"
       eyebrow="FIELD EVALUATION · 2 OF 3 · REMOTE SESSION"
       title={
         <>
@@ -1055,9 +1494,9 @@ function Slide20FieldRemote() {
 }
 
 /* ============================================================================
-   SLIDE 21 — FIELD EVALUATION 3 / 3: REAL USER TESTING CLIPS (LIGHT PAPER CANVAS!)
+   SLIDE 25 — FIELD EVALUATION 3 / 3: REAL USER TESTING CLIPS (LIGHT PAPER CANVAS!)
    ============================================================================ */
-function Slide21LiveTestingClips() {
+function Slide25LiveTestingClips() {
   const { isStatic } = useSlideAnimation();
 
   const clips = [
@@ -1095,7 +1534,7 @@ function Slide21LiveTestingClips() {
 
   return (
     <SlideShell
-      num="21"
+      num="25"
       eyebrow="FIELD EVALUATION · 3 OF 3 · REAL FOOTAGE"
       title={
         <>
@@ -1149,18 +1588,98 @@ function Slide21LiveTestingClips() {
   );
 }
 
-function Slide22DividerKeyFindings() {
+function Slide26DividerKeyFindings() {
   return (
-    <ChapterDividerSlide num="22" eyebrow="SECTION 05">
+    <ChapterDividerSlide num="26" eyebrow="SECTION 05">
       Key <span className="text-bauhaus-red">Findings</span>
     </ChapterDividerSlide>
   );
 }
 
 /* ============================================================================
-   SLIDE 23 — KEY FINDING 01 (PART 1): VISUAL 8-SIGNER ICON MATRIX + CHART!
+   SLIDE 27 — RESULT: USABILITY EVALUATION (19-SCREEN AUDIT · E1–E8)
    ============================================================================ */
-function Slide23FindingChart() {
+function Slide27UsabilityEvalResult() {
+  const highIssues = [
+    { id: 'E1', text: 'Mock 94% / 96% scores imply verified AI' },
+    { id: 'E2', text: 'Consent has no decline / practice-only route' },
+    { id: 'E3', text: 'No recovery states for drop, camera or upload' },
+  ];
+
+  const medIssues = [
+    { id: 'E4', text: 'Bottom navigation tabs shift across screens' },
+    { id: 'E5', text: 'Timed 2.4s auto-replace creates anxiety' },
+    { id: 'E6', text: 'Missing text scale, captions & BIM videos' },
+    { id: 'E7', text: 'Duration mismatch (5s consent vs 8s review)' },
+    { id: 'E8', text: 'Propped-stand guide ignores 51.7% handheld use' },
+  ];
+
+  return (
+    <SlideShell
+      num="27"
+      eyebrow="USABILITY EVALUATION · 19 SCREENS AUDITED"
+      title={
+        <>
+          8 prototype barriers <span className="text-bauhaus-red">flagged early.</span>
+        </>
+      }
+      titleRight={
+        <div className="flex items-center gap-2">
+          <span className="rounded-full bg-bauhaus-red px-4 py-1.5 mono text-[13.5px] font-extrabold text-bauhaus-cream">
+            3 High
+          </span>
+          <span className="rounded-full bg-bauhaus-yellow px-4 py-1.5 mono text-[13.5px] font-extrabold text-bauhaus-black">
+            5 Medium
+          </span>
+        </div>
+      }
+    >
+      {/* Left 5 cols: 3 High Severity */}
+      <div className="col-span-12 @3xl:col-span-5 flex flex-col gap-3.5 rounded-3xl bg-white/95 p-6 shadow-sm ring-2 ring-bauhaus-red/35">
+        <div className="flex items-center gap-2 mono text-[14px] font-extrabold uppercase tracking-[0.12em] text-bauhaus-red">
+          <AlertTriangle className="h-4 w-4 stroke-[2.6]" />
+          High Severity · Blocks Task or Corrupts Data
+        </div>
+        {highIssues.map((it) => (
+          <div
+            key={it.id}
+            className="flex items-start gap-3.5 rounded-2xl bg-bauhaus-red/10 px-4 py-3.5"
+          >
+            <span className="shrink-0 rounded-xl bg-bauhaus-red px-3 py-1 mono text-[14px] font-extrabold text-bauhaus-cream">
+              {it.id}
+            </span>
+            <span className="text-[20px] font-extrabold leading-snug text-bauhaus-black">
+              {it.text}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Right 7 cols: 5 Medium Severity */}
+      <div className="col-span-12 @3xl:col-span-7 flex flex-col gap-2.5 rounded-3xl bg-white/90 p-6 shadow-sm">
+        <div className="mono text-[14px] font-extrabold uppercase tracking-[0.12em] text-bauhaus-black mb-1">
+          Medium Severity · Friction &amp; Accessibility Gaps
+        </div>
+        {medIssues.map((it) => (
+          <div
+            key={it.id}
+            className="flex items-center gap-3.5 rounded-2xl bg-bauhaus-sand/55 px-4 py-2.5"
+          >
+            <span className="shrink-0 rounded-xl bg-bauhaus-yellow px-3 py-1 mono text-[13.5px] font-extrabold text-bauhaus-black">
+              {it.id}
+            </span>
+            <span className="text-[19px] font-bold leading-snug text-bauhaus-black">{it.text}</span>
+          </div>
+        ))}
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
+   SLIDE 28 — USER TESTING RESULT (PART 1): VISUAL 8-SIGNER ICON MATRIX + CHART!
+   ============================================================================ */
+function Slide28FindingChart() {
   const signers = [
     { id: 'B', status: 'clean', label: 'Error-Free' },
     { id: 'E', status: 'clean', label: 'Error-Free' },
@@ -1174,12 +1693,17 @@ function Slide23FindingChart() {
 
   return (
     <SlideShell
-      num="23"
-      eyebrow="KEY FINDING 01 · TASK 1 VIDEO AUDIT (8 SIGNERS)"
+      num="28"
+      eyebrow="USER TESTING RESULT · TASK 1 VIDEO AUDIT (8 SIGNERS)"
       title={
         <>
           6 finished — only <span className="text-bauhaus-red">2 were error-free.</span>
         </>
+      }
+      titleRight={
+        <span className="rounded-full bg-bauhaus-black px-4 py-1.5 mono text-[13px] font-extrabold text-bauhaus-yellow">
+          T1: 4 words · T2: 4/5 done (3 clean)
+        </span>
       }
     >
       <div className="col-span-12 flex flex-col gap-7">
@@ -1246,9 +1770,9 @@ function Slide23FindingChart() {
 }
 
 /* ============================================================================
-   SLIDE 24 — KEY FINDING 01 (PART 2): 3 VISUAL FAILURE DIAGRAMS (INSTANT GRASP!)
+   SLIDE 29 — USER TESTING RESULT (PART 2): 3 VISUAL FAILURE DIAGRAMS
    ============================================================================ */
-function Slide24FailureDiagrams() {
+function Slide29FailureDiagrams() {
   const items = [
     {
       diagram: <ReversedOrderDiagram className="h-[104px] w-full" />,
@@ -1272,8 +1796,8 @@ function Slide24FailureDiagrams() {
 
   return (
     <SlideShell
-      num="24"
-      eyebrow="KEY FINDING 01 · WHY ERRORS HAPPENED"
+      num="29"
+      eyebrow="USER TESTING RESULT · WHY ERRORS HAPPENED"
       title={
         <>
           Three breakdowns hidden by <span className="text-bauhaus-red">completion rate.</span>
@@ -1301,13 +1825,13 @@ function Slide24FailureDiagrams() {
 }
 
 /* ============================================================================
-   SLIDE 25 — KEY FINDING 02 (SCORES FIRST): SUS ITEM SCORES Q1–Q10
+   SLIDE 30 — SUS RESULT (SCORES FIRST): SUS ITEM SCORES Q1–Q10
    ============================================================================ */
-function Slide25SusQuestions() {
+function Slide30SusQuestions() {
   return (
     <SlideShell
-      num="25"
-      eyebrow="KEY FINDING 02 · SUS SCORES (Q1–Q10)"
+      num="30"
+      eyebrow="SUS RESULT · ITEM SCORES (Q1–Q10)"
       title={
         <>
           SUS item scores <span className="text-bauhaus-blue">(Q1–Q10).</span>
@@ -1366,13 +1890,13 @@ function Slide25SusQuestions() {
 }
 
 /* ============================================================================
-   SLIDE 26 — KEY FINDING 02 (VERDICT + CUSTOM VISUAL SPRITES!)
+   SLIDE 31 — SUS RESULT (VERDICT + CUSTOM VISUAL SPRITES!)
    ============================================================================ */
-function Slide26SusDiagnosis() {
+function Slide31SusDiagnosis() {
   return (
     <SlideShell
-      num="26"
-      eyebrow="KEY FINDING 02 · SUS VERDICT & DEAF VOICES"
+      num="31"
+      eyebrow="SUS RESULT · VERDICT & DEAF VOICES"
       title={
         <>
           <span className="text-bauhaus-red">Setup &amp; onboarding</span> need improvement.
@@ -1448,11 +1972,11 @@ function Slide26SusDiagnosis() {
 }
 
 /* ============================================================================
-   SLIDE 27 — PURE MINIMALIST CHAPTER DIVIDER: "Before vs After"
+   SLIDE 32 — PURE MINIMALIST CHAPTER DIVIDER: "Before vs After"
    ============================================================================ */
-function Slide27BeforeAfterIntro() {
+function Slide32BeforeAfterIntro() {
   return (
-    <ChapterDividerSlide num="27" eyebrow="SECTION 06">
+    <ChapterDividerSlide num="32" eyebrow="SECTION 06">
       <span className="text-bauhaus-red">Before</span>{' '}
       <span className="font-normal text-bauhaus-slate">vs</span>{' '}
       <span className="text-bauhaus-blue">After</span>
@@ -1600,7 +2124,7 @@ function BeforeAfterTrilogySlide({
 
 const REDESIGN_TRILOGY_COMPONENTS: React.ComponentType[] = BEFORE_AFTER_CASES.flatMap(
   (item, idx) => {
-    const base = 28 + idx * 3;
+    const base = 33 + idx * 3;
     const CompareSlide = () => (
       <BeforeAfterTrilogySlide item={item} slideNum={String(base).padStart(2, '0')} mode="compare" />
     );
@@ -1623,14 +2147,14 @@ const REDESIGN_TRILOGY_COMPONENTS: React.ComponentType[] = BEFORE_AFTER_CASES.fl
 );
 
 /* ============================================================================
-   SLIDE 43 — PROJECT MONTAGE VIDEO (EMBEDDED FULL HD 1080P VIDEO ON WARM CANVAS!)
+   SLIDE 48 — PROJECT MONTAGE VIDEO (EMBEDDED FULL HD 1080P VIDEO ON WARM CANVAS!)
    ============================================================================ */
-function Slide43MontageVideo() {
+function Slide48MontageVideo() {
   const { isStatic } = useSlideAnimation();
 
   return (
     <SlideShell
-      num="43"
+      num="48"
       eyebrow="PROJECT MONTAGE · VIDEO"
       title={
         <>
@@ -1668,9 +2192,9 @@ function Slide43MontageVideo() {
 }
 
 /* ============================================================================
-   SLIDE 44 — ROUND TWO VALIDATION & TAKEAWAY (LIGHT PAPER, NO STORE BADGES!)
+   SLIDE 49 — ROUND TWO VALIDATION & TAKEAWAY (LIGHT PAPER, NO STORE BADGES!)
    ============================================================================ */
-function Slide44Validation() {
+function Slide49Validation() {
   const metrics = [
     { num: '01', title: 'Error-Free Rate', desc: 'Separate from raw finish rate', color: 'bg-bauhaus-red' },
     { num: '02', title: 'RTL Order Accuracy', desc: 'Zero reversed Arabic words', color: 'bg-bauhaus-blue' },
@@ -1680,7 +2204,7 @@ function Slide44Validation() {
 
   return (
     <SlideShell
-      num="44"
+      num="49"
       eyebrow="ROUND TWO VALIDATION"
       title={
         <>
@@ -1721,12 +2245,82 @@ function Slide44Validation() {
 }
 
 /* ============================================================================
-   SLIDE 45 — DEDICATED Q & A SLIDE (LIGHT WARM CANVAS)
+   SLIDE 50 — FUTURE IMPROVEMENTS (4 CONCRETE REPORT-BACKED UPGRADES)
    ============================================================================ */
-function Slide45QnA() {
+function Slide50FutureImprovements() {
+  const roadmap = [
+    {
+      icon: Globe,
+      bg: 'bg-bauhaus-blue text-bauhaus-cream',
+      title: 'Full BM, Arabic & BIM Guides',
+      desc: 'Add Malay/Arabic UI, BIM sign videos, captions & text scaling',
+    },
+    {
+      icon: Cpu,
+      bg: 'bg-bauhaus-red text-bauhaus-cream',
+      title: 'Validated On-Device AI',
+      desc: 'Train on verified continuous clips & replace mock scores',
+    },
+    {
+      icon: ShieldCheck,
+      bg: 'bg-bauhaus-yellow text-bauhaus-black',
+      title: 'Consent Opt-Out & Offline Sync',
+      desc: 'Allow practice without recording & verify playable uploads',
+    },
+    {
+      icon: Users,
+      bg: 'bg-bauhaus-black text-bauhaus-yellow',
+      title: '45+ & Handheld Round Two',
+      desc: 'Recruit older beginners (72.9%) & one-handed users (51.7%)',
+    },
+  ];
+
   return (
     <SlideShell
-      num="45"
+      num="50"
+      eyebrow="FUTURE IMPROVEMENTS"
+      title={
+        <>
+          What we will <span className="text-bauhaus-blue">improve next.</span>
+        </>
+      }
+    >
+      <div className="col-span-12 grid grid-cols-1 @xl:grid-cols-2 gap-6">
+        {roadmap.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.title}
+              className="flex items-start gap-5 rounded-3xl bg-white/95 p-7 shadow-sm"
+            >
+              <span
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${item.bg}`}
+              >
+                <Icon className="h-7 w-7 stroke-[2.4]" />
+              </span>
+              <div>
+                <h3 className="m-0 text-[24px] font-extrabold leading-tight text-bauhaus-black">
+                  {item.title}
+                </h3>
+                <p className="m-0 mt-2 text-[19px] font-semibold leading-snug text-bauhaus-slate">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
+   SLIDE 51 — DEDICATED Q & A SLIDE (LIGHT WARM CANVAS)
+   ============================================================================ */
+function Slide51QnA() {
+  return (
+    <SlideShell
+      num="51"
       eyebrow="DISCUSSION"
       background={
         <>
@@ -1760,13 +2354,13 @@ function Slide45QnA() {
 }
 
 /* ============================================================================
-   SLIDE 46 — DEDICATED THANK YOU SLIDE WITH PRISMA / KLSD GROUP VISIT PHOTO!
+   SLIDE 52 — DEDICATED THANK YOU SLIDE WITH PRISMA / KLSD GROUP VISIT PHOTO!
    ============================================================================ */
-function Slide46ThankYou() {
+function Slide52ThankYou() {
   const { isStatic } = useSlideAnimation();
 
   return (
-    <SlideShell num="46" eyebrow="CLOSING">
+    <SlideShell num="52" eyebrow="CLOSING">
       <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center gap-5">
         <BauhausTriad size={15} />
         <h2
@@ -1815,30 +2409,36 @@ export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide04TahjaLive,
   Slide05TwoGoals,
   Slide06DividerUserResearch,
-  Slide07ResearchDesign1,
-  Slide08ResearchDesign2,
-  Slide09DividerUserPersona,
-  Slide10PersonaAiman,
-  Slide11PersonaAishah,
-  Slide12PersonaFaizal,
-  Slide13AgeGapCritique,
-  Slide14DividerAppArchitecture,
-  Slide15ModeResearch,
-  Slide16ModePractice,
-  Slide17DesignSystem,
-  Slide18DividerFieldEvaluation,
-  Slide19FieldInPerson,
-  Slide20FieldRemote,
-  Slide21LiveTestingClips,
-  Slide22DividerKeyFindings,
-  Slide23FindingChart,
-  Slide24FailureDiagrams,
-  Slide25SusQuestions,
-  Slide26SusDiagnosis,
-  Slide27BeforeAfterIntro,
+  Slide07Infographic,
+  Slide08ResearchDesign1,
+  Slide09ResearchDesign2,
+  Slide10DividerUserPersona,
+  Slide11PersonaAiman,
+  Slide12PersonaAishah,
+  Slide13PersonaFaizal,
+  Slide14AgeGapCritique,
+  Slide15DividerAppArchitecture,
+  Slide16UserTaskList,
+  Slide17InfoArchitecture,
+  Slide18ModeResearch,
+  Slide19ModePractice,
+  Slide20DesignSystem,
+  Slide21DividerFieldEvaluation,
+  Slide22EvalManagement,
+  Slide23FieldInPerson,
+  Slide24FieldRemote,
+  Slide25LiveTestingClips,
+  Slide26DividerKeyFindings,
+  Slide27UsabilityEvalResult,
+  Slide28FindingChart,
+  Slide29FailureDiagrams,
+  Slide30SusQuestions,
+  Slide31SusDiagnosis,
+  Slide32BeforeAfterIntro,
   ...REDESIGN_TRILOGY_COMPONENTS,
-  Slide43MontageVideo,
-  Slide44Validation,
-  Slide45QnA,
-  Slide46ThankYou,
+  Slide48MontageVideo,
+  Slide49Validation,
+  Slide50FutureImprovements,
+  Slide51QnA,
+  Slide52ThankYou,
 ];
