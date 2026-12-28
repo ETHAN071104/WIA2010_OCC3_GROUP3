@@ -45,7 +45,7 @@ export const DECK_CONFIG = {
   title: 'HijaiyahHand / Tahja — Continuous Hijaiyah Sign Language UX',
   presenterTitle: 'HijaiyahHand · Tahja — Solo Presenter Console',
   course: 'WIA2010 HCI · OCC3 Group 3 · Universiti Malaya',
-  presenter: 'Ethan Lim Yik Hern',
+  presenter: 'Tan Kok Thye',
   stakeholder: 'Mr. Elgilanni',
   targetTotalSeconds: 600,
 };
@@ -239,7 +239,7 @@ export const SLIDES: SlideMeta[] = [
     label: 'Task Allocation',
     targetSeconds: 15,
     notes: [
-      'INTRODUCE TEAM ROLES: Briefly acknowledge OCC3 Group 3’s division of work—Imran led the user feedback survey, Mingze created our personas, I conducted the stakeholder interview with Mr. Elgilanni, Akif led data analysis, and Aliff, Kok Thye, Akmal, and Azmizi handled design and coding.',
+      'INTRODUCE TEAM ROLES: Briefly acknowledge OCC3 Group 3’s division of work—Imran led the user feedback survey, Mingze created our personas, Ethan conducted the stakeholder interview with Mr. Elgilanni, Akif led data analysis, and Aliff, Akmal, Azmizi, and I handled design and coding.',
       'TRANSITION → Let’s start directly with what our stakeholder needed.',
     ],
   },
