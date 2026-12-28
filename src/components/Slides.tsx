@@ -1621,7 +1621,7 @@ function Slide24FieldRemote() {
    SLIDE 25 — FIELD EVALUATION 3 / 3: REAL USER TESTING CLIPS (LIGHT PAPER CANVAS!)
    ============================================================================ */
 /* ============================================================================
-   SLIDE 26 — FIELD EVALUATION 3 / 4: LIVE PRISMA & PIDOS COMMUNITY SESSION (HERO)
+   SLIDE 26 — FIELD EVALUATION 3 / 4: LIVE PRISMA COMMUNITY SESSION (HERO)
    ============================================================================ */
 function Slide26FieldCommunityZoom() {
   const { isStatic } = useSlideAnimation();
@@ -1629,10 +1629,10 @@ function Slide26FieldCommunityZoom() {
   return (
     <SlideShell
       num="26"
-      eyebrow="FIELD EVALUATION · 3 OF 4 · PRISMA & PIDOS"
+      eyebrow="FIELD EVALUATION · 3 OF 4 · PRISMA"
       title={
         <>
-          Live session with <span className="text-bauhaus-blue">PRISMA &amp; PIDOS.</span>
+          Live session with <span className="text-bauhaus-blue">PRISMA.</span>
         </>
       }
       titleRight={
@@ -1647,7 +1647,7 @@ function Slide26FieldCommunityZoom() {
             slotId="field-community-zoom"
             accept="image/*"
             defaultSrc="./media/online-community-session.jpg"
-            defaultAlt="Live online usability session with PRISMA, PIDOS Deaf signers, BIM interpreters, and OCC3 Group 3 team"
+            defaultAlt="Live online usability session with PRISMA Deaf signers, BIM interpreters, and OCC3 Group 3 team"
             hideUploadUntilHover
             isStatic={isStatic}
             className="h-full w-full"

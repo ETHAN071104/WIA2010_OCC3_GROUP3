@@ -502,10 +502,10 @@ export const SLIDES: SlideMeta[] = [
     id: 26,
     num: '26',
     eyebrow: 'FIELD EVALUATION · 3 / 4',
-    label: 'PRISMA & PIDOS Live Session',
+    label: 'PRISMA Live Session',
     targetSeconds: 15,
     notes: [
-      'PROOF OF REAL COMMUNITY ENGAGEMENT: Point out the live online session bringing together Deaf participants from PRISMA (Persatuan Orang Pekak Islam Malaysia) and PIDOS, Malaysian Sign Language (BIM) interpreters (JBI), and our OCC3 Group 3 team.',
+      'PROOF OF REAL COMMUNITY ENGAGEMENT: Point out the live online session bringing together Deaf participants from PRISMA (Persatuan Orang Pekak Islam Malaysia), Malaysian Sign Language (BIM) interpreters (JBI), and our OCC3 Group 3 team.',
       'TRANSITION → Now let’s watch two short recordings captured directly from real Deaf signers inside Tahja.',
     ],
   },
