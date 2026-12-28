@@ -1517,7 +1517,7 @@ function Slide23FieldInPerson() {
   return (
     <SlideShell
       num="24"
-      eyebrow="FIELD EVALUATION · 1 OF 3 · KLSD DEAF CENTER"
+      eyebrow="FIELD EVALUATION · 1 OF 4 · KLSD DEAF CENTER"
       title={
         <>
           Tested with <span className="text-bauhaus-blue">real Deaf signers.</span>
@@ -1586,7 +1586,7 @@ function Slide24FieldRemote() {
   return (
     <SlideShell
       num="25"
-      eyebrow="FIELD EVALUATION · 2 OF 3 · REMOTE SESSION"
+      eyebrow="FIELD EVALUATION · 2 OF 4 · REMOTE SESSION"
       title={
         <>
           Remote testing in <span className="text-bauhaus-red">BM &amp; BIM.</span>
@@ -1620,6 +1620,46 @@ function Slide24FieldRemote() {
 /* ============================================================================
    SLIDE 25 — FIELD EVALUATION 3 / 3: REAL USER TESTING CLIPS (LIGHT PAPER CANVAS!)
    ============================================================================ */
+/* ============================================================================
+   SLIDE 26 — FIELD EVALUATION 3 / 4: LIVE PRISMA & PIDOS COMMUNITY SESSION (HERO)
+   ============================================================================ */
+function Slide26FieldCommunityZoom() {
+  const { isStatic } = useSlideAnimation();
+
+  return (
+    <SlideShell
+      num="26"
+      eyebrow="FIELD EVALUATION · 3 OF 4 · PRISMA & PIDOS"
+      title={
+        <>
+          Live session with <span className="text-bauhaus-blue">PRISMA &amp; PIDOS.</span>
+        </>
+      }
+      titleRight={
+        <span className="rounded-full bg-bauhaus-black px-5 py-1.5 mono text-[14px] font-extrabold text-bauhaus-yellow">
+          Deaf Signers · BIM Interpreters · Team
+        </span>
+      }
+    >
+      <div className="col-span-12 flex items-center justify-center">
+        <div className="h-[480px] aspect-[1507/861] max-w-full overflow-hidden rounded-[24px] bg-bauhaus-black shadow-[0_24px_60px_rgba(20,21,25,0.2)] ring-2 ring-bauhaus-black/15">
+          <MediaDropZone
+            slotId="field-community-zoom"
+            accept="image/*"
+            defaultSrc="./media/online-community-session.jpg"
+            defaultAlt="Live online usability session with PRISMA, PIDOS Deaf signers, BIM interpreters, and OCC3 Group 3 team"
+            hideUploadUntilHover
+            isStatic={isStatic}
+            className="h-full w-full"
+            mediaClassName="h-full w-full object-contain bg-bauhaus-black"
+            placeholder={null}
+          />
+        </div>
+      </div>
+    </SlideShell>
+  );
+}
+
 function Slide25LiveTestingClips() {
   const { isStatic } = useSlideAnimation();
 
@@ -1658,8 +1698,8 @@ function Slide25LiveTestingClips() {
 
   return (
     <SlideShell
-      num="26"
-      eyebrow="FIELD EVALUATION · 3 OF 3 · REAL FOOTAGE"
+      num="27"
+      eyebrow="FIELD EVALUATION · 4 OF 4 · REAL FOOTAGE"
       title={
         <>
           Real user recordings <span className="text-bauhaus-blue">from Tahja.</span>
@@ -1714,7 +1754,7 @@ function Slide25LiveTestingClips() {
 
 function Slide26DividerKeyFindings() {
   return (
-    <ChapterDividerSlide num="27" eyebrow="SECTION 05">
+    <ChapterDividerSlide num="28" eyebrow="SECTION 05">
       Key <span className="text-bauhaus-red">Findings</span>
     </ChapterDividerSlide>
   );
@@ -1740,7 +1780,7 @@ function Slide27UsabilityEvalResult() {
 
   return (
     <SlideShell
-      num="28"
+      num="29"
       eyebrow="USABILITY EVALUATION · 19 SCREENS AUDITED"
       title={
         <>
@@ -1817,7 +1857,7 @@ function Slide28FindingChart() {
 
   return (
     <SlideShell
-      num="29"
+      num="30"
       eyebrow="USER TESTING RESULT · TASK 1 VIDEO AUDIT (8 SIGNERS)"
       title={
         <>
@@ -1920,7 +1960,7 @@ function Slide29FailureDiagrams() {
 
   return (
     <SlideShell
-      num="30"
+      num="31"
       eyebrow="USER TESTING RESULT · WHY ERRORS HAPPENED"
       title={
         <>
@@ -1954,7 +1994,7 @@ function Slide29FailureDiagrams() {
 function Slide30SusQuestions() {
   return (
     <SlideShell
-      num="31"
+      num="32"
       eyebrow="SUS RESULT · ITEM SCORES (Q1–Q10)"
       title={
         <>
@@ -2019,7 +2059,7 @@ function Slide30SusQuestions() {
 function Slide31SusDiagnosis() {
   return (
     <SlideShell
-      num="32"
+      num="33"
       eyebrow="SUS RESULT · VERDICT & DEAF VOICES"
       title={
         <>
@@ -2100,7 +2140,7 @@ function Slide31SusDiagnosis() {
    ============================================================================ */
 function Slide32BeforeAfterIntro() {
   return (
-    <ChapterDividerSlide num="33" eyebrow="SECTION 06">
+    <ChapterDividerSlide num="34" eyebrow="SECTION 06">
       <span className="text-bauhaus-red">Before</span>{' '}
       <span className="font-normal text-bauhaus-slate">vs</span>{' '}
       <span className="text-bauhaus-blue">After</span>
@@ -2248,7 +2288,7 @@ function BeforeAfterTrilogySlide({
 
 const REDESIGN_TRILOGY_COMPONENTS: React.ComponentType[] = BEFORE_AFTER_CASES.flatMap(
   (item, idx) => {
-    const base = 34 + idx * 3;
+    const base = 35 + idx * 3;
     const CompareSlide = () => (
       <BeforeAfterTrilogySlide item={item} slideNum={String(base).padStart(2, '0')} mode="compare" />
     );
@@ -2278,7 +2318,7 @@ function Slide48MontageVideo() {
 
   return (
     <SlideShell
-      num="49"
+      num="50"
       eyebrow="PROJECT MONTAGE · VIDEO"
       title={
         <>
@@ -2328,7 +2368,7 @@ function Slide49Validation() {
 
   return (
     <SlideShell
-      num="50"
+      num="51"
       eyebrow="ROUND TWO VALIDATION"
       title={
         <>
@@ -2401,7 +2441,7 @@ function Slide50FutureImprovements() {
 
   return (
     <SlideShell
-      num="51"
+      num="52"
       eyebrow="FUTURE IMPROVEMENTS"
       title={
         <>
@@ -2444,7 +2484,7 @@ function Slide50FutureImprovements() {
 function Slide51QnA() {
   return (
     <SlideShell
-      num="52"
+      num="53"
       eyebrow="DISCUSSION"
       background={
         <>
@@ -2484,7 +2524,7 @@ function Slide52ThankYou() {
   const { isStatic } = useSlideAnimation();
 
   return (
-    <SlideShell num="53" eyebrow="CLOSING">
+    <SlideShell num="54" eyebrow="CLOSING">
       <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center gap-5">
         <BauhausTriad size={15} />
         <h2
@@ -2552,6 +2592,7 @@ export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide22EvalManagement,
   Slide23FieldInPerson,
   Slide24FieldRemote,
+  Slide26FieldCommunityZoom,
   Slide25LiveTestingClips,
   Slide26DividerKeyFindings,
   Slide27UsabilityEvalResult,

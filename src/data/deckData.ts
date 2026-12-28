@@ -181,7 +181,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
 ];
 
 const redesignSlides: SlideMeta[] = BEFORE_AFTER_CASES.flatMap((c, i) => {
-  const baseId = 34 + i * 3;
+  const baseId = 35 + i * 3;
   return [
     {
       id: baseId,
@@ -479,7 +479,7 @@ export const SLIDES: SlideMeta[] = [
   {
     id: 24,
     num: '24',
-    eyebrow: 'FIELD EVALUATION · 1 / 3',
+    eyebrow: 'FIELD EVALUATION · 1 / 4',
     label: 'KLSD In-Person Visits',
     targetSeconds: 15,
     notes: [
@@ -490,7 +490,7 @@ export const SLIDES: SlideMeta[] = [
   {
     id: 25,
     num: '25',
-    eyebrow: 'FIELD EVALUATION · 2 / 3',
+    eyebrow: 'FIELD EVALUATION · 2 / 4',
     label: 'Remote BM & BIM Session',
     targetSeconds: 15,
     notes: [
@@ -501,7 +501,18 @@ export const SLIDES: SlideMeta[] = [
   {
     id: 26,
     num: '26',
-    eyebrow: 'FIELD EVALUATION · 3 / 3',
+    eyebrow: 'FIELD EVALUATION · 3 / 4',
+    label: 'PRISMA & PIDOS Live Session',
+    targetSeconds: 15,
+    notes: [
+      'PROOF OF REAL COMMUNITY ENGAGEMENT: Point out the live online session bringing together Deaf participants from PRISMA (Persatuan Orang Pekak Islam Malaysia) and PIDOS, Malaysian Sign Language (BIM) interpreters (JBI), and our OCC3 Group 3 team.',
+      'TRANSITION → Now let’s watch two short recordings captured directly from real Deaf signers inside Tahja.',
+    ],
+  },
+  {
+    id: 27,
+    num: '27',
+    eyebrow: 'FIELD EVALUATION · 4 / 4',
     label: 'Live User Testing Clips',
     targetSeconds: 25,
     notes: [
@@ -510,8 +521,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 27,
-    num: '27',
+    id: 28,
+    num: '28',
     eyebrow: 'SECTION 05',
     label: 'Key Findings',
     targetSeconds: 4,
@@ -521,8 +532,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 28,
-    num: '28',
+    id: 29,
+    num: '29',
     eyebrow: 'USABILITY EVALUATION · 19 SCREENS',
     label: 'Usability Evaluation (E1–E8)',
     targetSeconds: 24,
@@ -532,8 +543,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 29,
-    num: '29',
+    id: 30,
+    num: '30',
     eyebrow: 'USER TESTING RESULT · CHART',
     label: '6/8 Finished → Only 2/8 Error-Free',
     targetSeconds: 22,
@@ -543,8 +554,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 30,
-    num: '30',
+    id: 31,
+    num: '31',
     eyebrow: 'USER TESTING RESULT · BREAKDOWN',
     label: '3 Failure Patterns',
     targetSeconds: 22,
@@ -554,8 +565,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 31,
-    num: '31',
+    id: 32,
+    num: '32',
     eyebrow: 'SUS RESULT · SCORES',
     label: 'SUS Item Scores (Q1–Q10)',
     targetSeconds: 20,
@@ -565,8 +576,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 32,
-    num: '32',
+    id: 33,
+    num: '33',
     eyebrow: 'SUS RESULT · VERDICT',
     label: 'SUS 54.0 & Deaf Voices',
     targetSeconds: 22,
@@ -576,8 +587,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 33,
-    num: '33',
+    id: 34,
+    num: '34',
     eyebrow: 'SECTION 06',
     label: 'Before vs After',
     targetSeconds: 4,
@@ -588,8 +599,8 @@ export const SLIDES: SlideMeta[] = [
   },
   ...redesignSlides,
   {
-    id: 49,
-    num: '49',
+    id: 50,
+    num: '50',
     eyebrow: 'PROJECT MONTAGE',
     label: 'Montage Video (2:16)',
     targetSeconds: 45,
@@ -599,8 +610,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 50,
-    num: '50',
+    id: 51,
+    num: '51',
     eyebrow: 'VALIDATION',
     label: 'Round Two Metrics',
     targetSeconds: 20,
@@ -611,8 +622,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 51,
-    num: '51',
+    id: 52,
+    num: '52',
     eyebrow: 'FUTURE ROADMAP',
     label: 'Future Improvements',
     targetSeconds: 22,
@@ -622,8 +633,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 52,
-    num: '52',
+    id: 53,
+    num: '53',
     eyebrow: 'DISCUSSION',
     label: 'Q & A',
     targetSeconds: 10,
@@ -633,8 +644,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 53,
-    num: '53',
+    id: 54,
+    num: '54',
     eyebrow: 'CLOSING',
     label: 'Thank You',
     targetSeconds: 10,
