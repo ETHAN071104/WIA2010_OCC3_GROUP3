@@ -3,6 +3,10 @@ import {
   AlertTriangle,
   ArrowDown,
   ArrowRight,
+  BarChart3,
+  ClipboardList,
+  Code2,
+  Mic,
   BookOpen,
   Check,
   CheckCircle2,
@@ -146,6 +150,126 @@ function Slide01Cover() {
 }
 
 /* ============================================================================
+   SLIDE 02 — INTRO: TEAM & TASK ALLOCATION (8 MEMBERS · 5 TRACKS)
+   ============================================================================ */
+function Slide02TaskAllocation() {
+  const leads = [
+    {
+      role: "Feedback Survey",
+      member: "Imran",
+      icon: ClipboardList,
+      badge: "bg-bauhaus-red text-bauhaus-cream",
+      ring: "ring-bauhaus-red/25",
+    },
+    {
+      role: "User Persona Creation",
+      member: "Mingze",
+      icon: User,
+      badge: "bg-bauhaus-blue text-bauhaus-cream",
+      ring: "ring-bauhaus-blue/25",
+    },
+    {
+      role: "Stakeholder Interview",
+      member: "Ethan",
+      icon: Mic,
+      badge: "bg-bauhaus-yellow text-bauhaus-black",
+      ring: "ring-bauhaus-yellow",
+    },
+    {
+      role: "Analysis",
+      member: "Akif",
+      icon: BarChart3,
+      badge: "bg-bauhaus-black text-bauhaus-yellow",
+      ring: "ring-bauhaus-black/20",
+    },
+  ];
+
+  const builders = ["Aliff", "Kok Thye", "Akmal", "Azmizi"];
+
+  return (
+    <SlideShell
+      num="02"
+      eyebrow="TEAM INTRO · OCC3 GROUP 3"
+      title={
+        <>
+          Team &amp; <span className="text-bauhaus-blue">Task Allocation.</span>
+        </>
+      }
+      titleRight={
+        <span className="rounded-full bg-bauhaus-black px-5 py-1.5 mono text-[14px] font-extrabold text-bauhaus-yellow">
+          8 Members · 5 Tracks
+        </span>
+      }
+    >
+      <div className="col-span-12 flex flex-col gap-6">
+        {/* Row 1: 4 Research & Analysis Lead Cards */}
+        <div className="grid grid-cols-1 @3xl:grid-cols-4 gap-5">
+          {leads.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.role}
+                className={`flex flex-col justify-between rounded-3xl bg-white/95 p-6 shadow-sm ring-2 ${item.ring}`}
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${item.badge}`}
+                  >
+                    <Icon className="h-6 w-6 stroke-[2.4]" />
+                  </span>
+                  <div className="text-[19px] font-extrabold leading-tight text-bauhaus-slate">
+                    {item.role}
+                  </div>
+                </div>
+                <div className="mt-6 border-t border-bauhaus-black/10 pt-4 text-[32px] font-extrabold leading-none text-bauhaus-black">
+                  {item.member}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Row 2: Design & Coding Team (4 Members) */}
+        <div className="rounded-3xl bg-white/95 p-6 shadow-sm ring-2 ring-bauhaus-blue/35">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bauhaus-blue text-bauhaus-cream">
+                <Code2 className="h-6 w-6 stroke-[2.4]" />
+              </span>
+              <div>
+                <div className="text-[26px] font-extrabold leading-tight text-bauhaus-black">
+                  Design &amp; Coding
+                </div>
+                <div className="mono text-[13px] font-bold uppercase tracking-[0.12em] text-bauhaus-blue">
+                  UI Prototyping &amp; Implementation
+                </div>
+              </div>
+            </div>
+            <span className="rounded-full bg-bauhaus-blue/15 px-4 py-1.5 mono text-[13.5px] font-extrabold text-bauhaus-blue">
+              4 Members
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 @xl:grid-cols-4 gap-4">
+            {builders.map((name, i) => (
+              <div
+                key={name}
+                className="flex items-center gap-3 rounded-2xl bg-bauhaus-sand/65 px-5 py-4"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bauhaus-blue mono text-[14px] font-extrabold text-bauhaus-cream">
+                  {i + 1}
+                </span>
+                <span className="text-[25px] font-extrabold text-bauhaus-black">{name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </SlideShell>
+  );
+}
+
+/* ============================================================================
    SLIDE 02 — STAKEHOLDER NEEDS: SMART GLOVE → PHONE CAMERA SPRITES
    ============================================================================ */
 function Slide02StakeholderNeeds() {
@@ -157,7 +281,7 @@ function Slide02StakeholderNeeds() {
 
   return (
     <SlideShell
-      num="02"
+      num="03"
       eyebrow="STAKEHOLDER NEEDS · MR. ELGILANNI"
       title={
         <>
@@ -238,7 +362,7 @@ function Slide03Problem() {
 
   return (
     <SlideShell
-      num="03"
+      num="04"
       eyebrow="EXISTING GAPS"
       title={
         <>
@@ -272,7 +396,7 @@ function Slide04TahjaLive() {
 
   return (
     <SlideShell
-      num="04"
+      num="05"
       eyebrow="LIVE RESEARCH APP · TAHJA"
       title={
         <>
@@ -322,7 +446,7 @@ function Slide04TahjaLive() {
 function Slide05TwoGoals() {
   return (
     <SlideShell
-      num="05"
+      num="06"
       eyebrow="PROJECT GOALS"
       title={
         <>
@@ -424,7 +548,7 @@ function ChapterDividerSlide({
 
 function Slide06DividerUserResearch() {
   return (
-    <ChapterDividerSlide num="06" eyebrow="SECTION 01">
+    <ChapterDividerSlide num="07" eyebrow="SECTION 01">
       User <span className="text-bauhaus-blue">Research</span>
     </ChapterDividerSlide>
   );
@@ -450,7 +574,7 @@ function Slide07Infographic() {
 
   return (
     <SlideShell
-      num="07"
+      num="08"
       eyebrow="USER RESEARCH · INFOGRAPHIC"
       title={
         <>
@@ -540,7 +664,7 @@ function Slide08ResearchDesign1() {
 
   return (
     <SlideShell
-      num="08"
+      num="09"
       eyebrow="USER RESEARCH → DESIGN (1 / 2)"
       titleAlign="right"
       title={
@@ -608,7 +732,7 @@ function Slide09ResearchDesign2() {
 
   return (
     <SlideShell
-      num="09"
+      num="10"
       eyebrow="USER RESEARCH → DESIGN (2 / 2)"
       titleAlign="right"
       title={
@@ -712,7 +836,7 @@ function PersonaSingleSlide({ p }: { p: PersonaSlideData }) {
 
 function Slide10DividerUserPersona() {
   return (
-    <ChapterDividerSlide num="10" eyebrow="SECTION 02">
+    <ChapterDividerSlide num="11" eyebrow="SECTION 02">
       User <span className="text-bauhaus-red">Persona</span>
     </ChapterDividerSlide>
   );
@@ -734,7 +858,7 @@ function Slide13PersonaFaizal() {
 function Slide14AgeGapCritique() {
   return (
     <SlideShell
-      num="14"
+      num="15"
       eyebrow="CRITICAL UX REFLECTION"
       title={
         <>
@@ -785,7 +909,7 @@ function Slide14AgeGapCritique() {
 
 function Slide15DividerAppArchitecture() {
   return (
-    <ChapterDividerSlide num="15" eyebrow="SECTION 03">
+    <ChapterDividerSlide num="16" eyebrow="SECTION 03">
       App <span className="text-bauhaus-blue">Architecture</span>
     </ChapterDividerSlide>
   );
@@ -840,7 +964,7 @@ function Slide16UserTaskList() {
 
   return (
     <SlideShell
-      num="16"
+      num="17"
       eyebrow="USER TASK LIST · TASK CLASSIFICATION"
       title={
         <>
@@ -936,7 +1060,7 @@ function Slide17InfoArchitecture() {
 
   return (
     <SlideShell
-      num="17"
+      num="18"
       eyebrow="INFORMATION ARCHITECTURE"
       title={
         <>
@@ -1055,7 +1179,7 @@ function Slide18ModeResearch() {
 
   return (
     <SlideShell
-      num="18"
+      num="19"
       eyebrow="APP ARCHITECTURE · MODE 1 OF 2"
       title={
         <>
@@ -1132,7 +1256,7 @@ function Slide19ModePractice() {
 
   return (
     <SlideShell
-      num="19"
+      num="20"
       eyebrow="APP ARCHITECTURE · MODE 2 OF 2"
       title={
         <>
@@ -1187,7 +1311,7 @@ function Slide19ModePractice() {
 function Slide20DesignSystem() {
   return (
     <SlideShell
-      num="20"
+      num="21"
       eyebrow="VISUAL DESIGN & ACCESSIBILITY"
       title={
         <>
@@ -1266,7 +1390,7 @@ function Slide20DesignSystem() {
 
 function Slide21DividerFieldEvaluation() {
   return (
-    <ChapterDividerSlide num="21" eyebrow="SECTION 04">
+    <ChapterDividerSlide num="22" eyebrow="SECTION 04">
       Field <span className="text-bauhaus-red">Evaluation</span>
     </ChapterDividerSlide>
   );
@@ -1285,7 +1409,7 @@ function Slide22EvalManagement() {
 
   return (
     <SlideShell
-      num="22"
+      num="23"
       eyebrow="EVALUATION & TESTING MANAGEMENT"
       title={
         <>
@@ -1392,7 +1516,7 @@ function Slide23FieldInPerson() {
 
   return (
     <SlideShell
-      num="23"
+      num="24"
       eyebrow="FIELD EVALUATION · 1 OF 3 · KLSD DEAF CENTER"
       title={
         <>
@@ -1461,7 +1585,7 @@ function Slide24FieldRemote() {
 
   return (
     <SlideShell
-      num="24"
+      num="25"
       eyebrow="FIELD EVALUATION · 2 OF 3 · REMOTE SESSION"
       title={
         <>
@@ -1534,7 +1658,7 @@ function Slide25LiveTestingClips() {
 
   return (
     <SlideShell
-      num="25"
+      num="26"
       eyebrow="FIELD EVALUATION · 3 OF 3 · REAL FOOTAGE"
       title={
         <>
@@ -1590,7 +1714,7 @@ function Slide25LiveTestingClips() {
 
 function Slide26DividerKeyFindings() {
   return (
-    <ChapterDividerSlide num="26" eyebrow="SECTION 05">
+    <ChapterDividerSlide num="27" eyebrow="SECTION 05">
       Key <span className="text-bauhaus-red">Findings</span>
     </ChapterDividerSlide>
   );
@@ -1616,7 +1740,7 @@ function Slide27UsabilityEvalResult() {
 
   return (
     <SlideShell
-      num="27"
+      num="28"
       eyebrow="USABILITY EVALUATION · 19 SCREENS AUDITED"
       title={
         <>
@@ -1693,7 +1817,7 @@ function Slide28FindingChart() {
 
   return (
     <SlideShell
-      num="28"
+      num="29"
       eyebrow="USER TESTING RESULT · TASK 1 VIDEO AUDIT (8 SIGNERS)"
       title={
         <>
@@ -1796,7 +1920,7 @@ function Slide29FailureDiagrams() {
 
   return (
     <SlideShell
-      num="29"
+      num="30"
       eyebrow="USER TESTING RESULT · WHY ERRORS HAPPENED"
       title={
         <>
@@ -1830,7 +1954,7 @@ function Slide29FailureDiagrams() {
 function Slide30SusQuestions() {
   return (
     <SlideShell
-      num="30"
+      num="31"
       eyebrow="SUS RESULT · ITEM SCORES (Q1–Q10)"
       title={
         <>
@@ -1895,7 +2019,7 @@ function Slide30SusQuestions() {
 function Slide31SusDiagnosis() {
   return (
     <SlideShell
-      num="31"
+      num="32"
       eyebrow="SUS RESULT · VERDICT & DEAF VOICES"
       title={
         <>
@@ -1976,7 +2100,7 @@ function Slide31SusDiagnosis() {
    ============================================================================ */
 function Slide32BeforeAfterIntro() {
   return (
-    <ChapterDividerSlide num="32" eyebrow="SECTION 06">
+    <ChapterDividerSlide num="33" eyebrow="SECTION 06">
       <span className="text-bauhaus-red">Before</span>{' '}
       <span className="font-normal text-bauhaus-slate">vs</span>{' '}
       <span className="text-bauhaus-blue">After</span>
@@ -2124,7 +2248,7 @@ function BeforeAfterTrilogySlide({
 
 const REDESIGN_TRILOGY_COMPONENTS: React.ComponentType[] = BEFORE_AFTER_CASES.flatMap(
   (item, idx) => {
-    const base = 33 + idx * 3;
+    const base = 34 + idx * 3;
     const CompareSlide = () => (
       <BeforeAfterTrilogySlide item={item} slideNum={String(base).padStart(2, '0')} mode="compare" />
     );
@@ -2154,7 +2278,7 @@ function Slide48MontageVideo() {
 
   return (
     <SlideShell
-      num="48"
+      num="49"
       eyebrow="PROJECT MONTAGE · VIDEO"
       title={
         <>
@@ -2204,7 +2328,7 @@ function Slide49Validation() {
 
   return (
     <SlideShell
-      num="49"
+      num="50"
       eyebrow="ROUND TWO VALIDATION"
       title={
         <>
@@ -2277,7 +2401,7 @@ function Slide50FutureImprovements() {
 
   return (
     <SlideShell
-      num="50"
+      num="51"
       eyebrow="FUTURE IMPROVEMENTS"
       title={
         <>
@@ -2320,7 +2444,7 @@ function Slide50FutureImprovements() {
 function Slide51QnA() {
   return (
     <SlideShell
-      num="51"
+      num="52"
       eyebrow="DISCUSSION"
       background={
         <>
@@ -2360,7 +2484,7 @@ function Slide52ThankYou() {
   const { isStatic } = useSlideAnimation();
 
   return (
-    <SlideShell num="52" eyebrow="CLOSING">
+    <SlideShell num="53" eyebrow="CLOSING">
       <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center gap-5">
         <BauhausTriad size={15} />
         <h2
@@ -2404,6 +2528,7 @@ function Slide52ThankYou() {
 
 export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide01Cover,
+  Slide02TaskAllocation,
   Slide02StakeholderNeeds,
   Slide03Problem,
   Slide04TahjaLive,
